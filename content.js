@@ -14,10 +14,19 @@ window.SITE = {
     origin: "Singapore, Singapore",
     aimingFor: ["Stockholm or Gothenburg, Sweden", "Copenhagen, Denmark"]
   },
+
+  /* ---------- About Me ----------
+     Leave languages as [] or visa as "" to hide that line. */
+  hobbies: ["Crochet", "Rock climbing", "Reading"],
+  languages: [],                                    // e.g. ["English", "Swedish (beginner)"]
+  visa: "I would need visa sponsorship to work in Sweden or Denmark.",
+
+  /* ---------- Fun facts ----------
+     icon: "yarn", "climbing" or "books". */
   funFacts: [
-    "Did a women's doubles HYROX for fun in 2024.",
-    "Enjoys collecting music CDs.",
-    "Accidentally represented my faculty in a tennis singles competition in university. That was how I found out how long a tennis game could be."
+    { icon: "climbing", text: "Did a women's doubles HYROX for fun in 2024." },
+    { icon: "books", text: "Enjoys collecting music CDs." },
+    { icon: "yarn", text: "Accidentally represented my faculty in a tennis singles competition in university. That was how I found out how long a tennis game could be." }
   ],
   email: "nicetomeetyoumandy@gmail.com",            // shown in the footer and in error messages
   github: "https://github.com/tplamanda",

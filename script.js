@@ -33,23 +33,46 @@
   [
     ["Currently", [S.location.current]],
     ["Origin", [S.location.origin]],
-    ["Open to roles in", S.location.aimingFor]
+    ["Open to roles in", S.location.aimingFor],
+    ["Visa", [S.visa]],
+    ["Languages", S.languages],
+    ["Hobbies", S.hobbies]
   ].forEach(function (item) {
+    var values = (item[1] || []).filter(Boolean);
+    if (!values.length) return;
     locationList.appendChild(el("dt", "", item[0]));
     var dd = el("dd");
-    item[1].forEach(function (v) { dd.appendChild(el("span", "", v)); });
+    values.forEach(function (v) { dd.appendChild(el("span", "", v)); });
     locationList.appendChild(dd);
   });
 
+  /* Hobby drawings for the fun fact cards */
+  var icons = {
+    yarn: '<path d="M44 46Q58 52 52 58T62 58" fill="none" stroke="#a8509c" stroke-width="3" stroke-linecap="round"/>' +
+      '<circle cx="30" cy="32" r="22" fill="#a8509c"/>' +
+      '<g fill="none" stroke="#fbf3e2" stroke-width="2.5" stroke-linecap="round"><path d="M12 24Q30 24 44 49"/><path d="M19 15Q40 20 51 38"/><path d="M9 34Q22 37 31 53"/><path d="M15 47Q21 27 45 15"/></g>',
+    climbing: '<path d="M8 17Q17 4 29 10Q38 17 29 27Q17 34 9 28Q4 23 8 17Z" fill="#d7463c"/>' +
+      '<path d="M40 27Q52 18 59 30Q62 43 51 46Q38 45 36 37Q35 31 40 27Z" fill="#35527f"/>' +
+      '<path d="M10 49Q16 39 27 45Q37 54 27 59Q11 63 10 49Z" fill="#b98a2e"/>' +
+      '<g fill="#fbf3e2"><circle cx="19" cy="18" r="3.5"/><circle cx="49" cy="33" r="3.5"/><circle cx="21" cy="52" r="3.5"/></g>',
+    books: '<rect x="12" y="44" width="44" height="12" rx="2" fill="#1f6248"/>' +
+      '<rect x="7" y="31" width="44" height="12" rx="2" fill="#d7463c"/>' +
+      '<rect x="14" y="18" width="40" height="12" rx="2" fill="#35527f"/>' +
+      '<g stroke="#fbf3e2" stroke-width="2.5"><path d="M19 44v12M14 31v12M46 18v12"/></g>'
+  };
+
   S.funFacts.forEach(function (fact) {
     var item = el("li");
-    var card = el("button", "fact", "Tap to reveal");
+    var card = el("button", "fact");
     card.type = "button";
     card.setAttribute("aria-pressed", "false");
+    if (icons[fact.icon]) card.insertAdjacentHTML("beforeend", '<svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">' + icons[fact.icon] + "</svg>");
+    var words = el("span", "", "Tap to reveal");
+    card.appendChild(words);
     card.addEventListener("click", function () {
       var open = card.getAttribute("aria-pressed") !== "true";
       card.setAttribute("aria-pressed", String(open));
-      card.textContent = open ? fact : "Tap to reveal";
+      words.textContent = open ? fact.text : "Tap to reveal";
     });
     item.appendChild(card);
     $("fact-cards").appendChild(item);
