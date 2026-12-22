@@ -36,23 +36,30 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .location-list li { text-wrap: balance; }
 .location-list ul { margin: 0; padding-left: 20px; }
 
-.grid, .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
 .card, .fact { border: 2px dashed #b98a2e; border-radius: 14px; }
 .card { padding: 20px; font-size: 16px; }
 .card h3 { margin: 0 0 6px; font-size: 19px; }
 .card p { margin: 0; }
 .card img { display: block; width: 100%; border-radius: 8px; margin-bottom: 10px; }
 .card .links { display: flex; gap: 14px; margin-top: 10px; }
-.facts { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin: 0; padding: 0; list-style: none; }
-/* Peel to reveal: --k is where the fold sits, from 1.72 (stuck down) to 0 (peeled off) */
-@property --k { syntax: '<number>'; inherits: true; initial-value: 1.72; }
-.fact { --k: 1.72; position: relative; overflow: hidden; display: flex; width: 100%; height: 100%; min-height: 170px; padding: 0; background: rgba(255, 255, 255, .45); color: inherit; font: inherit; cursor: pointer; transition: --k .6s ease-in-out; }
-.fact:hover { --k: 1.6; }
+.facts { margin: 0; padding: 0; gap: 16px; list-style: none; }
+/* Peel to reveal on a climbing hold: --k is where the fold sits, from 1.6 (stuck down) to 0 (peeled off) */
+@property --k { syntax: '<number>'; inherits: true; initial-value: 1.6; }
+.facts { display: flex; flex-wrap: wrap; justify-content: center; }
+.facts li { width: min(100%, 284px); }
+.fact { --k: 1.6; display: block; width: 100%; height: 284px; padding: 0; border: 0; border-radius: 24px; background: none; color: #25231f; font: inherit; cursor: pointer; transition: --k .6s ease-in-out; }
+.fact:hover { --k: 1.52; }
 .fact[aria-pressed="true"] { --k: 0; }
-.under, .cover { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 18px; text-wrap: pretty; }
-.under { flex: 1; }
-.cover { position: absolute; inset: 0; background: #f1e6cc; clip-path: polygon(0 0, calc(var(--k) * 100%) 0, 0 calc(var(--k) * 100%)); }
-.flap { position: absolute; inset: 0; pointer-events: none; background: #d9c188; clip-path: polygon(100% calc((var(--k) - 1) * 100%), calc((var(--k) - 1) * 100%) 100%, calc((var(--k) - 1) * 100%) calc((var(--k) - 1) * 100%)); }
+.shape { position: relative; display: flex; height: 100%; background: var(--tint); -webkit-mask: var(--shape) center / 100% 100% no-repeat; mask: var(--shape) center / 100% 100% no-repeat; }
+.under, .cover { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.under { flex: 1; padding: 30px 30px; font-size: 16px; line-height: 1.55; text-wrap: balance; opacity: 0; transition: opacity .3s; }
+.fact[aria-pressed="true"] .under { opacity: 1; transition-delay: .15s; }
+.under::after { content: ''; width: 8px; height: 8px; margin-top: 12px; border: 4px solid var(--fill); border-radius: 50%; background: var(--dark); }
+.cover { position: absolute; inset: 0; justify-content: flex-start; padding-top: 44px; gap: 10px; background: var(--fill); font-weight: 700; clip-path: polygon(0 0, calc(var(--k) * 100%) 0, 0 calc(var(--k) * 100%)); }
+.lip { width: 46%; height: 38px; border-radius: 50% / 70% 70% 30% 30%; background: var(--dark); }
+.bolt { width: 26px; height: 26px; border: 8px solid #fbf3e2; border-radius: 50%; background: #5a4632; }
+.flap { position: absolute; inset: 0; pointer-events: none; background: #fff6df; clip-path: polygon(100% calc((var(--k) - 1) * 100%), calc((var(--k) - 1) * 100%) 100%, calc((var(--k) - 1) * 100%) calc((var(--k) - 1) * 100%)); }
 .fact[aria-pressed="true"] .flap { opacity: 0; transition: opacity .2s .4s; }
 
 .job .period { display: block; font-size: 14px; color: #5a554c; }
@@ -72,4 +79,4 @@ input[type="text"], input[type="email"] { width: 100%; min-height: 44px; padding
 .status.ok { color: #17503a; }
 
 @keyframes pop { from { transform: scale(.94); } to { transform: scale(1); } }
-@media (prefers-reduced-motion: reduce) { .sheet { animation: none; } .fact, .fact[aria-pressed="true"] .flap { transition: none; } .stk .die, .stk .cap { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .sheet { animation: none; } .fact, .under, .fact[aria-pressed="true"] .under, .fact[aria-pressed="true"] .flap { transition: none; } .stk .die, .stk .cap { transition: none; } }
