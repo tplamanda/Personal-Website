@@ -8,7 +8,7 @@ window.SITE = {
   /* ---------- Basics ---------- */
   name: "Amanda Tan",
   headline: "Learning, trying, building things",
-  intro: "Humanities graduate turned finance operations professional, now learning to vibe code, crochet and speak a new language (or two).",
+  intro: "Humanities graduate turned finance operations professional. Now learning to vibe code, crochet and speak a new language (or two).",
   location: {
     current: "Tokyo, Japan",
     origin: "Singapore, Singapore",
