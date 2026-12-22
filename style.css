@@ -80,3 +80,7 @@ input[type="text"], input[type="email"] { width: 100%; min-height: 44px; padding
 
 @keyframes pop { from { transform: scale(.94); } to { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .sheet { animation: none; } .fact, .under, .fact[aria-pressed="true"] .under, .fact[aria-pressed="true"] .flap { transition: none; } .stk .die, .stk .cap { transition: none; } }
+/* Keyboard focus: a ring that follows the hold, not a box around it */
+.fact { position: relative; -webkit-tap-highlight-color: transparent; }
+.fact:focus-visible { outline: none; }
+.fact:focus-visible::before { content: ''; position: absolute; inset: -5px; background: #27406b; -webkit-mask: var(--shape) center / 100% 100% no-repeat; mask: var(--shape) center / 100% 100% no-repeat; }
