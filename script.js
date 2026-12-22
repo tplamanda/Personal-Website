@@ -53,47 +53,37 @@
     locationList.appendChild(dd);
   });
 
-  /* Hobby drawings for the fun fact cards */
-  var icons = {
-    /* Yarn ball with a crochet hook */
-    yarn: '<ellipse cx="30" cy="58" rx="22" ry="4" fill="#e9dfca"/>' +
-      '<path d="M40 24L54 10q4-4 7-1t-3 5" fill="none" stroke="#f2a23a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>' +
-      '<circle cx="29" cy="35" r="22" fill="#b455b0"/>' +
-      '<path d="M45 20A22 22 0 0 1 14 51Q42 49 45 20Z" fill="#8a3a8c"/>' +
-      '<g fill="none" stroke="#df9bdc" stroke-width="2" stroke-linecap="round"><path d="M9 30Q24 34 37 16M8 37Q29 42 45 21M11 45Q31 47 49 30"/><path d="M15 21Q34 29 43 52M23 15Q43 24 49 43"/></g>' +
-      '<ellipse cx="19" cy="24" rx="6" ry="3.5" transform="rotate(-38 19 24)" fill="#f3d3f1" opacity=".8"/>' +
-      '<path d="M40 52q6 9 13 4t8 1" fill="none" stroke="#b455b0" stroke-width="3" stroke-linecap="round"/>',
-    /* Coiled climbing rope and a carabiner */
-    climbing: '<ellipse cx="32" cy="58" rx="24" ry="4" fill="#e9dfca"/>' +
-      '<g transform="rotate(-32 30 40)" fill="none"><g stroke="#b72f3c" stroke-width="4"><ellipse cx="30" cy="43" rx="27" ry="11"/><ellipse cx="30" cy="42" rx="22" ry="7"/></g>' +
-      '<g stroke="#ee5253" stroke-width="3"><ellipse cx="30" cy="40" rx="27" ry="11"/><ellipse cx="30" cy="39" rx="22" ry="7"/><ellipse cx="30" cy="39" rx="17" ry="3.5"/></g>' +
-      '<path d="M26 27q-5 12 0 27M31 27q-5 12 0 27M36 27q-5 12 0 27" stroke="#ff8a80" stroke-width="3.5" stroke-linecap="round"/></g>' +
-      '<g transform="rotate(28 49 18)" fill="none" stroke-linecap="round"><rect x="42" y="4" width="14" height="28" rx="7" stroke="#8d99a6" stroke-width="5"/><rect x="41" y="3" width="14" height="28" rx="7" stroke="#cdd6de" stroke-width="2.5"/><path d="M56 13v11" stroke="#2f80ed" stroke-width="6"/></g>',
-    /* Open book beside a stack */
-    books: '<ellipse cx="32" cy="55" rx="30" ry="5" fill="#e9dfca"/>' +
-      '<path d="M2 32L18 27L23 32L36 25L42 46L26 55L21 50L7 53Z" fill="#2f80ed"/>' +
-      '<path d="M4 29Q12 22 21 29L25 48Q16 43 8 49Z" fill="#fff"/><path d="M21 29Q27 20 35 22L40 43Q32 43 25 48Z" fill="#eee6d6"/>' +
-      '<path d="M8 32l9-1M9.5 37l9-1M11 42l9-1M25 29l8-3M26 34l8-3M27.5 39l8-3" stroke="#a9b4c2" stroke-width="1.6" stroke-linecap="round"/>' +
-      '<g transform="translate(40 0)"><path d="M0 44l12 4v8L0 52Z" fill="#177a55"/><path d="M12 48l11-6v8l-11 6Z" fill="#105c40"/><path d="M0 44l11-6 12 4-11 6Z" fill="#2ba676"/>' +
-      '<path d="M2 35l12 4v7L2 42Z" fill="#d93f45"/><path d="M14 39l9-5v7l-9 5Z" fill="#ac2b33"/><path d="M2 35l9-5 12 4-9 5Z" fill="#f56a6a"/>' +
-      '<path d="M1 26l12 4v7L1 33Z" fill="#e8951f"/><path d="M13 30l10-6v7l-10 6Z" fill="#b97210"/><path d="M1 26l10-6 12 4-10 6Z" fill="#ffbb45"/></g>'
-  };
+  /* Climbing holds for the fun fact cards, used in turn */
+  var holds = [
+    '<path d="M8 36C6 20 20 8 36 10s22 14 20 27-14 19-29 18S10 48 8 36Z" fill="#f0a48c"/>' +
+      '<path d="M17 27c6-8 24-10 31 0-7 7-24 8-31 0Z" fill="#d7755c"/><circle cx="32" cy="43" r="5" fill="#fbf3e2"/><circle cx="32" cy="43" r="2.2" fill="#5a4632"/>',
+    '<path d="M5 40C10 26 22 30 31 20s27-8 28 7-10 22-27 23S2 52 5 40Z" fill="#8faebd"/>' +
+      '<path d="M22 33c8 0 14-12 28-9-4 9-18 15-28 9Z" fill="#628698"/><circle cx="19" cy="41" r="4.5" fill="#fbf3e2"/><circle cx="19" cy="41" r="2" fill="#5a4632"/>',
+    '<path d="M32 7c10 0 14 12 21 22s6 26-10 27-31 3-33-10 3-17 9-25S23 7 32 7Z" fill="#b98a2e"/>' +
+      '<path d="M22 24c4-9 15-11 20-2-6 4-14 5-20 2Z" fill="#8f6a1f"/><circle cx="33" cy="41" r="5" fill="#fbf3e2"/><circle cx="33" cy="41" r="2.2" fill="#5a4632"/>'
+  ];
 
-  S.funFacts.forEach(function (fact) {
+  S.funFacts.forEach(function (fact, i) {
     var item = el("li");
     var card = el("button", "fact");
     card.type = "button";
     card.setAttribute("aria-pressed", "false");
-    if (icons[fact.icon]) card.insertAdjacentHTML("beforeend", '<svg width="96" height="96" viewBox="0 0 64 64" aria-hidden="true">' + icons[fact.icon] + "</svg>");
-    var words = el("span", "", "Tap to reveal");
-    card.appendChild(words);
-    var art = card.querySelector("svg");
-    card.addEventListener("click", function () {
-      var open = card.getAttribute("aria-pressed") !== "true";
+    var under = el("span", "under", fact);
+    var cover = el("span", "cover");
+    cover.insertAdjacentHTML("beforeend", '<svg width="72" height="72" viewBox="0 0 64 64" aria-hidden="true">' + holds[i % holds.length] + "</svg>");
+    cover.appendChild(el("span", "", S.revealPrompt));
+    var flap = el("span", "flap");
+    flap.setAttribute("aria-hidden", "true");
+    function set(open) {
       card.setAttribute("aria-pressed", String(open));
-      words.textContent = open ? fact.text : "Tap to reveal";
-      if (art) art.toggleAttribute("hidden", open);
-    });
+      under.setAttribute("aria-hidden", String(!open));
+      cover.setAttribute("aria-hidden", String(open));
+    }
+    set(false);
+    card.addEventListener("click", function () { set(card.getAttribute("aria-pressed") !== "true"); });
+    card.appendChild(under);
+    card.appendChild(cover);
+    card.appendChild(flap);
     item.appendChild(card);
     $("fact-cards").appendChild(item);
   });

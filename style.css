@@ -44,8 +44,16 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .card img { display: block; width: 100%; border-radius: 8px; margin-bottom: 10px; }
 .card .links { display: flex; gap: 14px; margin-top: 10px; }
 .facts { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin: 0; padding: 0; list-style: none; }
-.fact { width: 100%; height: 100%; min-height: 150px; padding: 20px; background: transparent; color: inherit; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-wrap: pretty; }
-.fact[aria-pressed="true"] { background: rgba(255, 255, 255, .45); }
+/* Peel to reveal: --k is where the fold sits, from 1.72 (stuck down) to 0 (peeled off) */
+@property --k { syntax: '<number>'; inherits: true; initial-value: 1.72; }
+.fact { --k: 1.72; position: relative; overflow: hidden; display: flex; width: 100%; height: 100%; min-height: 170px; padding: 0; background: rgba(255, 255, 255, .45); color: inherit; font: inherit; cursor: pointer; transition: --k .6s ease-in-out; }
+.fact:hover { --k: 1.6; }
+.fact[aria-pressed="true"] { --k: 0; }
+.under, .cover { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 18px; text-wrap: pretty; }
+.under { flex: 1; }
+.cover { position: absolute; inset: 0; background: #f1e6cc; clip-path: polygon(0 0, calc(var(--k) * 100%) 0, 0 calc(var(--k) * 100%)); }
+.flap { position: absolute; inset: 0; pointer-events: none; background: #d9c188; clip-path: polygon(100% calc((var(--k) - 1) * 100%), calc((var(--k) - 1) * 100%) 100%, calc((var(--k) - 1) * 100%) calc((var(--k) - 1) * 100%)); }
+.fact[aria-pressed="true"] .flap { opacity: 0; transition: opacity .2s .4s; }
 
 .job .period { display: block; font-size: 14px; color: #5a554c; }
 .job p { margin: 4px 0 0; }
@@ -64,4 +72,4 @@ input[type="text"], input[type="email"] { width: 100%; min-height: 44px; padding
 .status.ok { color: #17503a; }
 
 @keyframes pop { from { transform: scale(.94); } to { transform: scale(1); } }
-@media (prefers-reduced-motion: reduce) { .sheet { animation: none; } .stk .die, .stk .cap { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .sheet { animation: none; } .fact, .fact[aria-pressed="true"] .flap { transition: none; } .stk .die, .stk .cap { transition: none; } }

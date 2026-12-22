@@ -31,11 +31,12 @@ window.SITE = {
   ],
 
   /* ---------- Fun facts ----------
-     icon: "yarn", "climbing" or "books". */
+     Each one is hidden under a climbing hold sticker. */
+  revealPrompt: "Peel to reveal",
   funFacts: [
-    { icon: "climbing", text: "Did a women's doubles HYROX for fun in 2024." },
-    { icon: "books", text: "Enjoys collecting music CDs." },
-    { icon: "yarn", text: "Accidentally represented my faculty in a tennis singles competition in university. That was how I found out how long a tennis game could be." }
+    "Did a women's doubles HYROX for fun in 2024.",
+    "Enjoys collecting music CDs.",
+    "Accidentally represented my faculty in a tennis singles competition in university. That was how I found out how long a tennis game could be."
   ],
   email: "nicetomeetyoumandy@gmail.com",            // shown in the footer and in error messages
   github: "https://github.com/tplamanda",
