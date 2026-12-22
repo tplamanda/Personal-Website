@@ -32,7 +32,9 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 
 .location-list dt { font-weight: 700; }
 .location-list dd { margin: 0 0 6px; }
-.location-list span { display: block; }
+.location-list span { display: block; text-wrap: balance; }
+.location-list li { text-wrap: balance; }
+.location-list ul { margin: 0; padding-left: 20px; }
 
 .grid, .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
 .card, .fact { border: 2px dashed #b98a2e; border-radius: 14px; }
@@ -53,7 +55,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
 
 .btn, .back { display: inline-flex; align-items: center; min-height: 46px; padding: 0 24px; border: 2px solid #17503a; border-radius: 999px; font: 700 15px 'Zen Kaku Gothic New', sans-serif; text-decoration: none; cursor: pointer; }
-.btn { background: #17503a; color: #fbf5e9; margin-top: 24px; }
+.btn { background: #f5c542; border-color: #b98a2e; color: #25231f; margin-top: 24px; }
 .back { display: flex; width: max-content; margin-top: 24px; color: #17503a; }
 label { display: block; margin: 12px 0 4px; font-weight: 700; }
 input[type="text"], input[type="email"] { width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid #b9ad94; border-radius: 8px; font-size: 16px; }

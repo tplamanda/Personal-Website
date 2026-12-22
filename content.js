@@ -8,7 +8,7 @@ window.SITE = {
   /* ---------- Basics ---------- */
   name: "Amanda Tan",
   headline: "Learning, trying, building things",
-  intro: "Humanities graduate turned finance operations professional, now learning to vibe code, crochet and speak a new language.",
+  intro: "Humanities graduate turned finance operations professional, now learning to vibe code, crochet and speak a new language (or two).",
   location: {
     current: "Tokyo, Japan",
     origin: "Singapore, Singapore",
@@ -16,10 +16,19 @@ window.SITE = {
   },
 
   /* ---------- About Me ----------
-     Leave languages as [] or visa as "" to hide that line. */
-  hobbies: ["Crochet", "Rock climbing", "Reading"],
+     Leave languages or visa as [] to hide that line. */
+  hobbies: [
+    "Crochet",
+    "Rock climbing",
+    "Reading",
+    "Field hockey",
+    { name: "Collecting", items: ["CDs", "Stationery: stickers, washi tapes and notebooks"] }
+  ],
   languages: [],                                    // e.g. ["English", "Swedish (beginner)"]
-  visa: "I would need visa sponsorship to work in Sweden or Denmark.",
+  visa: [
+    "No sponsorship required for Sweden and Denmark",
+    "Visa conversion required for Tokyo, Japan"
+  ],
 
   /* ---------- Fun facts ----------
      icon: "yarn", "climbing" or "books". */
