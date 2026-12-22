@@ -6,7 +6,7 @@
 window.SITE = {
 
   /* ---------- Basics ---------- */
-  name: "Keeping Score",
+  name: "Amanda Tan",
   headline: "Learning, trying, building things",
   intro: "Humanities graduate turned finance operations professional, now learning to vibe code, crochet and speak a new language.",
   location: {
@@ -45,7 +45,7 @@ window.SITE = {
     {
       title: "Guesthouse",
       description: "(WIP) For friends and family who wish to stay with us in Japan",
-      tags: ["Tag", "Tag"],
+      tags: [],
       demo: "",
       code: "",
       image: ""
@@ -53,7 +53,7 @@ window.SITE = {
     {
       title: "PharmaFun",
       description: "(WIP) A game to recommend Japanese pharmacy products to friends visiting",
-      tags: ["Tag", "Tag"],
+      tags: [],
       demo: "",
       code: "",
       image: ""
@@ -70,7 +70,7 @@ window.SITE = {
         role: "Senior AR Operations Analyst",
         company: "Zendesk",
         period: "2021-2025",
-        note: "First AR hire. Built out collections processes and processes, co-led a software implementation, and automated reporting with Google Apps Script."
+        note: "First AR hire. Built out collections processes, co-led a software implementation, and automated reporting with Google Apps Script."
       },
       {
         role: "Finance Assistant",

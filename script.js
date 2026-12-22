@@ -18,108 +18,65 @@
 
   document.title = S.name + " | Portfolio";
   $("brand").textContent = S.name;
-  $("foot-name").textContent = S.name;
   $("hero-title").textContent = S.headline;
   $("hero-intro").textContent = S.intro;
+  document.querySelector(".about-intro").textContent = S.intro;
+
+  /* Email, GitHub and LinkedIn icons. A blank value in content.js hides the icon. */
+  var links = { email: S.email && "mailto:" + S.email, github: S.github, linkedin: S.linkedin };
+  Array.prototype.forEach.call(document.querySelectorAll("[data-link]"), function (a) {
+    var href = links[a.getAttribute("data-link")];
+    if (href) a.href = href; else a.hidden = true;
+  });
 
   var locationList = $("location-list");
   [
-    ["Current", S.location.current],
-    ["Origin", S.location.origin],
+    ["Currently", [S.location.current]],
+    ["Origin", [S.location.origin]],
+    ["Open to roles in", S.location.aimingFor]
   ].forEach(function (item) {
     locationList.appendChild(el("dt", "", item[0]));
-    locationList.appendChild(el("dd", "", item[1]));
+    var dd = el("dd");
+    item[1].forEach(function (v) { dd.appendChild(el("span", "", v)); });
+    locationList.appendChild(dd);
   });
-  var aimingFor = document.createElement("dd");
-  S.location.aimingFor.forEach(function (place) {
-    aimingFor.appendChild(el("span", "location-destination", place));
-  });
-  locationList.appendChild(el("dt", "", "Aiming for"));
-  locationList.appendChild(aimingFor);
 
-  function factIcon(type) {
-    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    svg.setAttribute("viewBox", "0 0 64 64");
-    svg.setAttribute("class", "fact-icon");
-    svg.setAttribute("aria-hidden", "true");
-
-    function shape(tag, attributes) {
-      var node = document.createElementNS(svg.namespaceURI, tag);
-      Object.keys(attributes).forEach(function (name) {
-        node.setAttribute(name, attributes[name]);
-      });
-      svg.appendChild(node);
-    }
-
-    if (type === "flower") {
-      [[32, 12], [48, 24], [42, 43], [22, 43], [16, 24]].forEach(function (point) {
-        shape("circle", { cx: point[0], cy: point[1], r: 12, class: "flower-petal" });
-      });
-      shape("circle", { cx: 32, cy: 29, r: 12, class: "flower-petal" });
-    } else {
-      shape("path", { d: "M8 28 9 8l16 11q7-3 14 0L55 8l1 20c2 17-8 30-24 30S6 45 8 28Z", class: "cat-shape" });
-    }
-    return svg;
-  }
-
-  var factCards = $("fact-cards");
-  S.funFacts.forEach(function (fact, index) {
+  S.funFacts.forEach(function (fact) {
     var item = el("li");
-    var card = el("button", "fact-card");
+    var card = el("button", "fact", "Tap to reveal");
     card.type = "button";
     card.setAttribute("aria-pressed", "false");
-    card.setAttribute("aria-label", "Fun fact: " + fact + " Activate to flip card.");
-
-    var inner = el("span", "fact-card-inner");
-    var front = el("span", "fact-face fact-front");
-    front.appendChild(factIcon(index % 2 === 0 ? "flower" : "cat"));
-    front.appendChild(el("span", "fact-front-label", "Flip to reveal"));
-    var back = el("span", "fact-face fact-back", fact);
-    back.setAttribute("aria-hidden", "true");
-    inner.appendChild(front);
-    inner.appendChild(back);
-    card.appendChild(inner);
     card.addEventListener("click", function () {
-      var flipped = card.classList.toggle("is-flipped");
-      card.setAttribute("aria-pressed", String(flipped));
+      var open = card.getAttribute("aria-pressed") !== "true";
+      card.setAttribute("aria-pressed", String(open));
+      card.textContent = open ? fact : "Tap to reveal";
     });
     item.appendChild(card);
-    factCards.appendChild(item);
+    $("fact-cards").appendChild(item);
   });
 
-  /* Projects */
-  var grid = $("project-grid");
-  S.projects.forEach(function (p, i) {
+  S.projects.forEach(function (p) {
     var card = el("article", "card");
-    var thumb;
     if (p.image) {
-      thumb = el("div", "thumb img");
       var img = el("img");
       img.src = p.image;
       img.alt = p.title + " screenshot";
-      img.loading = "lazy";
-      thumb.appendChild(img);
-    } else {
-      thumb = el("div", "thumb t" + (i % 4), (p.title || "?").charAt(0));
-      thumb.setAttribute("aria-hidden", "true");
+      card.appendChild(img);
     }
-    var body = el("div", "card-body");
-    body.appendChild(el("h3", "", p.title));
-    body.appendChild(el("p", "", p.description));
+    card.appendChild(el("h3", "", p.title));
+    card.appendChild(el("p", "", p.description));
     if (p.tags && p.tags.length) {
       var tags = el("ul", "tags");
       p.tags.forEach(function (t) { tags.appendChild(el("li", "", t)); });
-      body.appendChild(tags);
+      card.appendChild(tags);
     }
     if (p.demo || p.code) {
-      var links = el("div", "links");
-      if (p.demo) links.appendChild(link("Live demo", p.demo));
-      if (p.code) links.appendChild(link("Code", p.code));
-      body.appendChild(links);
+      var row = el("div", "links");
+      if (p.demo) row.appendChild(link("Live demo", p.demo));
+      if (p.code) row.appendChild(link("Code", p.code));
+      card.appendChild(row);
     }
-    card.appendChild(thumb);
-    card.appendChild(body);
-    grid.appendChild(card);
+    $("project-grid").appendChild(card);
   });
 
   /* Resume */
@@ -141,11 +98,16 @@
   $("request-heading").textContent = R.requestHeading;
   $("request-text").textContent = R.requestText;
 
-  /* Footer links */
-  var fl = $("top-links");
-  if (S.email) fl.appendChild(link("Email", "mailto:" + S.email));
-  if (S.github) fl.appendChild(link("GitHub", S.github));
-  if (S.linkedin) fl.appendChild(link("LinkedIn", S.linkedin));
+  /* One sheet at a time, chosen by the address (for example #resume) */
+  var pages = Array.prototype.slice.call(document.querySelectorAll(".page"));
+  function show() {
+    var id = location.hash.slice(1);
+    if (!pages.some(function (p) { return p.id === id; })) id = "home";
+    pages.forEach(function (p) { p.hidden = p.id !== id; });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", show);
+  show();
 
   /* Request resume form */
   var form = $("request-form"), status = $("form-status"), btn = $("form-btn");
