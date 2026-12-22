@@ -67,7 +67,13 @@
     card.type = "button";
     card.setAttribute("aria-pressed", "false");
     var hold = holds[i % holds.length];
-    card.style.setProperty("--shape", "url(\"data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="' + hold.d + '"/></svg>') + "\")");
+    /* The hold outline, and the same outline mirrored for the underside of the peeled corner */
+    function mask(transform) {
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path transform="' + transform + '" d="' + hold.d + '"/></svg>';
+      return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+    }
+    card.style.setProperty("--shape", mask(""));
+    card.style.setProperty("--mirror", mask("matrix(0 -1 -1 0 100 100)"));
     ["fill", "dark", "tint"].forEach(function (c) { card.style.setProperty("--" + c, hold[c]); });
     var under = el("span", "under", fact);
     var cover = el("span", "cover");

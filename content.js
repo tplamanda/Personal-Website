@@ -35,7 +35,7 @@ window.SITE = {
   revealPrompt: "Peel to reveal",
   funFacts: [
     "Did a women's doubles HYROX for fun in 2024.",
-    "Enjoys collecting music CDs.",
+    "Leash trained my cat.",
     "Accidentally represented my faculty in a tennis singles competition in university. That was how I found out how long a tennis game could be."
   ],
   email: "nicetomeetyoumandy@gmail.com",            // shown in the footer and in error messages
