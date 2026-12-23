@@ -162,7 +162,7 @@
     }
     if (p.demo || p.code) {
       var row = el("div", "links");
-      if (p.demo) row.appendChild(link("Try the demo", p.demo));
+      if (p.demo) row.appendChild(link(p.demoLabel || p.title, p.demo));
       if (p.code) row.appendChild(link("Code", p.code));
       page.appendChild(row);
     }

@@ -70,7 +70,8 @@ window.SITE = {
         { label: "Next improvement", text: "A photo feature to scan price tags." }
       ],
       tags: ["Web app", "Japan"],
-      demo: "",
+      demo: "https://grocerypricetracker.vercel.app",
+      demoLabel: "Open the app",
       code: "",
       image: ""
     },
@@ -86,6 +87,7 @@ window.SITE = {
       ],
       tags: ["Telegram bot", "Google Sheets"],
       demo: "https://claude.ai/artifact/LzRSHeipGfgNZ8pQZg7df2",
+      demoLabel: "Try the demo",
       code: "",
       image: ""
     },
