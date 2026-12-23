@@ -48,22 +48,52 @@ window.SITE = {
   formKey: "8a24064c-5cfa-4996-b6f0-a31d2f67a65c",
 
   /* ---------- Projects ----------
+     Each project is a book sticker that opens when tapped.
      Add a project by copying one block (from { to },) and pasting it below.
+     emblem: picture on the cover: "basket", "plane", "house" or "leaf".
+     description: a short line shown at the top of the open book, or "".
+     details: headed paragraphs, or [] for none.
+     demo / code: web addresses for the links, or "" to hide them.
      image: optional. Put a screenshot in the images folder, e.g. "images/tracker.png".
-            Leave "" to show a coloured block instead.
      Projects appear in the order listed. */
+  openBookPrompt: "Open the book",
+  closeBookPrompt: "Close the book",
   projects: [
     {
-      title: "Grocery price tracker",
-      description: "Tracks staple grocery prices across supermarkets in Kanagawa and keeps a price history.",
+      title: "Grocery Price Tracker",
+      emblem: "basket",
+      description: "",
+      details: [
+        { label: "Problem", text: "In Singapore, I saved the prices of household products from different shops and brands in my Notes app so I could compare them." },
+        { label: "What I did", text: "I built a price tracker for my life in Japan." },
+        { label: "Goal", text: "Get the best price for the products I use often." },
+        { label: "Next improvement", text: "A photo feature to scan price tags." }
+      ],
       tags: ["Web app", "Japan"],
       demo: "",
       code: "",
       image: ""
     },
     {
+      title: "Telegram Receipt Bot",
+      emblem: "plane",
+      description: "",
+      details: [
+        { label: "Problem", text: "My statements in Japan list Japanese vendor names, so at the end of the month I often wasn't sure what each charge was for. Matching receipts to amounts took a lot of time, and my partner and I had no shared payment card for shared items." },
+        { label: "Goal", text: "Spend less time sorting out amounts and receipts." },
+        { label: "How it works", text: "Send a receipt to the Telegram bot, then pick a category and who paid." },
+        { label: "Month end", text: "Import everything into our main Google Sheet, match it against my statement and consolidate the payments my partner made." }
+      ],
+      tags: ["Telegram bot", "Google Sheets"],
+      demo: "https://claude.ai/artifact/LzRSHeipGfgNZ8pQZg7df2",
+      code: "",
+      image: ""
+    },
+    {
       title: "Guesthouse",
+      emblem: "house",
       description: "(WIP) For friends and family who wish to stay with us in Japan",
+      details: [],
       tags: [],
       demo: "",
       code: "",
@@ -71,7 +101,9 @@ window.SITE = {
     },
     {
       title: "PharmaFun",
+      emblem: "leaf",
       description: "(WIP) A game to recommend Japanese pharmacy products to friends visiting",
+      details: [],
       tags: [],
       demo: "",
       code: "",

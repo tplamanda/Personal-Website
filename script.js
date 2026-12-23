@@ -98,28 +98,92 @@
     $("fact-cards").appendChild(item);
   });
 
-  S.projects.forEach(function (p) {
-    var card = el("article", "card");
+  /* Original book drawings for the projects. Emblems sit on the cover in cream. */
+  var emblems = {
+    basket: '<path d="M-22 -4H22L16 20H-16Z"/><path d="M-12 -4Q0 -30 12 -4" fill="none" stroke="#fbf3e2" stroke-width="5" stroke-linecap="round"/>',
+    plane: '<path d="M-26 -2L26 -20L12 20L0 8L-8 18L-8 4Z"/>',
+    house: '<path d="M-24 0L0 -20L24 0H17V20H5V7H-5V20H-17V0Z"/>',
+    leaf: '<path d="M-20 18C-24 -10 0 -22 22 -20C22 4 8 22 -20 18Z"/>'
+  };
+  /* cover colour, spine and edge colour */
+  var reds = [["#c23b3c", "#8c1014"], ["#a5252b", "#6f080c"], ["#b9463f", "#85201d"]];
+  function bookArt(emblem, colours) {
+    var cover = colours[0], dark = colours[1];
+    return '<svg viewBox="0 0 240 290" aria-hidden="true">' +
+      '<rect x="30" y="20" width="198" height="254" rx="14" fill="' + dark + '"/>' +
+      '<rect x="34" y="22" width="186" height="242" rx="6" fill="#fbf0da"/>' +
+      '<path d="M40 248H216M40 255H216M212 30V250" stroke="#d6b98c" stroke-width="2" fill="none"/>' +
+      '<path d="M166 236V286L177 275L188 286V236Z" fill="#f5c542"/>' +
+      '<rect x="14" y="8" width="196" height="236" rx="12" fill="' + cover + '"/>' +
+      '<path d="M26 8H46V244H26Q14 244 14 232V20Q14 8 26 8Z" fill="' + dark + '"/>' +
+      '<path d="M14 42H46M14 52H46M14 200H46M14 210H46" stroke="#f5c542" stroke-width="3"/>' +
+      '<rect x="62" y="30" width="132" height="92" rx="10" fill="#fbf3e2"/>' +
+      '<g transform="translate(128 174)" fill="#fbf3e2">' + (emblems[emblem] || emblems.leaf) + '</g></svg>';
+  }
+
+  S.projects.forEach(function (p, i) {
+    var colours = reds[i % reds.length];
+    var item = el("li", "book");
+    var id = "book-" + i;
+
+    var cover = el("button", "closed");
+    cover.type = "button";
+    cover.setAttribute("aria-expanded", "false");
+    cover.setAttribute("aria-controls", id);
+    cover.innerHTML = bookArt(p.emblem, colours);
+    cover.appendChild(el("span", "label", p.title));
+    cover.appendChild(el("span", "prompt", S.openBookPrompt));
+
+    var open = el("article", "open");
+    open.id = id;
+    open.hidden = true;
+    var page = el("div", "leaf");
+    var heading = el("h3", "", p.title);
+    heading.tabIndex = -1;
+    page.appendChild(heading);
     if (p.image) {
       var img = el("img");
       img.src = p.image;
       img.alt = p.title + " screenshot";
-      card.appendChild(img);
+      page.appendChild(img);
     }
-    card.appendChild(el("h3", "", p.title));
-    card.appendChild(el("p", "", p.description));
+    if (p.description) page.appendChild(el("p", "", p.description));
+    (p.details || []).forEach(function (d) {
+      page.appendChild(el("h4", "", d.label));
+      page.appendChild(el("p", "", d.text));
+    });
     if (p.tags && p.tags.length) {
       var tags = el("ul", "tags");
       p.tags.forEach(function (t) { tags.appendChild(el("li", "", t)); });
-      card.appendChild(tags);
+      page.appendChild(tags);
     }
     if (p.demo || p.code) {
       var row = el("div", "links");
-      if (p.demo) row.appendChild(link("Live demo", p.demo));
+      if (p.demo) row.appendChild(link("Try the demo", p.demo));
       if (p.code) row.appendChild(link("Code", p.code));
-      card.appendChild(row);
+      page.appendChild(row);
     }
-    $("project-grid").appendChild(card);
+    var shut = el("button", "shut", S.closeBookPrompt);
+    shut.type = "button";
+    page.appendChild(shut);
+    open.appendChild(page);
+    open.style.setProperty("--cover", colours[0]);
+    open.style.setProperty("--spine", colours[1]);
+
+    function set(isOpen) {
+      cover.setAttribute("aria-expanded", String(isOpen));
+      cover.hidden = isOpen;
+      open.hidden = !isOpen;
+      item.classList.toggle("is-open", isOpen);
+      (isOpen ? heading : cover).focus({ preventScroll: true });
+      if (isOpen) item.scrollIntoView({ block: "nearest" });
+    }
+    cover.addEventListener("click", function () { set(true); });
+    shut.addEventListener("click", function () { set(false); });
+
+    item.appendChild(cover);
+    item.appendChild(open);
+    $("book-list").appendChild(item);
   });
 
   /* Resume */
