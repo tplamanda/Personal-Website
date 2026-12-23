@@ -82,7 +82,7 @@ window.SITE = {
   /* ---------- Resume section ---------- */
   resume: {
     heading: "Resume",
-    summary: "Finance operations professional with about 5 years in SaaS accounts receivable and collections. I enjoy automating reporting and improving finance processes. I am also adept in process and policy development, documentation, enablement, software implementation and vendor management.",
+    summary: "Finance operations professional with about 5 years in accounts receivable and collections, mostly in SaaS. I enjoy automating reporting and improving finance processes, with strengths that run from policy design to software rollout. Next, I want to broaden into billing and analysis, and build more AI-native experience in process improvement and automation.",
 
     experienceHeading: "Experience",
     experience: [
@@ -115,7 +115,7 @@ window.SITE = {
     ],
 
     softwareHeading: "Software Experience",
-    software: ["NetSuite", "Salesforce", "Zuora", "Coupa", "Cforia", "Google Apps Script"],
+    software: ["NetSuite", "Salesforce", "Zuora", "HighRadius", "Cforia", "Google Apps Script"],
 
     requestHeading: "Request my resume",
     requestText: "Leave your details and I will email you a copy."
