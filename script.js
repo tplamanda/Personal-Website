@@ -133,11 +133,19 @@
     head.appendChild(document.createTextNode(", " + j.company));
     d.appendChild(head);
     if (j.period) d.appendChild(el("span", "period", j.period));
-    if (j.note) d.appendChild(el("p", "", j.note));
+    var notes = el("ul", "plain");
+    (j.notes || []).forEach(function (n) { notes.appendChild(el("li", "", n)); });
+    d.appendChild(notes);
     $("experience").appendChild(d);
   });
-  R.education.forEach(function (e) { $("education").appendChild(el("li", "", e)); });
-  R.skills.forEach(function (s) { $("skills").appendChild(el("li", "", s)); });
+  ["experience", "education", "software"].forEach(function (k) { $(k + "-heading").textContent = R[k + "Heading"]; });
+  R.education.forEach(function (e) {
+    var li = el("li");
+    li.appendChild(el("strong", "", e.school));
+    li.appendChild(el("span", "", e.course));
+    $("education").appendChild(li);
+  });
+  R.software.forEach(function (s) { $("software").appendChild(el("li", "", s)); });
   $("request-heading").textContent = R.requestHeading;
   $("request-text").textContent = R.requestText;
 

@@ -63,7 +63,12 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .flap { position: absolute; inset: 0; pointer-events: none; background: #fff6df; translate: calc((var(--k) - 1) * 100%) calc((var(--k) - 1) * 100%); -webkit-mask: var(--mirror) center / 100% 100% no-repeat; mask: var(--mirror) center / 100% 100% no-repeat; clip-path: polygon(0 0, calc((2 - var(--k)) * 100%) 0, 0 calc((2 - var(--k)) * 100%)); }
 
 .job .period { display: block; font-size: 14px; color: #5a554c; }
-.job p { margin: 4px 0 0; }
+.job { margin-bottom: 18px; }
+.job .plain { margin-top: 6px; }
+@media (max-width: 500px) { .job > div, .job li { text-wrap: balance; } }
+.education { margin: 0; padding: 0; list-style: none; }
+.education li { margin-bottom: 10px; }
+.education strong, .education span { display: block; text-wrap: balance; }
 .plain { margin: 0; padding-left: 20px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .chips li, .tags li { padding: 2px 12px; border: 1px solid #d6c9aa; border-radius: 999px; font-size: 14px; }

@@ -82,29 +82,40 @@ window.SITE = {
   /* ---------- Resume section ---------- */
   resume: {
     heading: "Resume",
-    summary: "Finance operations professional with about six years in SaaS accounts receivable and collections. I enjoy automating reporting and improving billing and collections processes.",
+    summary: "Finance operations professional with about 5 years in SaaS accounts receivable and collections. I enjoy automating reporting and improving finance processes. I am also adept in process and policy development, documentation, enablement, software implementation and vendor management.",
 
+    experienceHeading: "Experience",
     experience: [
       {
-        role: "Senior AR Operations Analyst",
+        role: "Senior Accounts Receivable Operations Analyst",
         company: "Zendesk",
         period: "2021-2025",
-        note: "First AR hire. Built out collections processes, co-led a software implementation, and automated reporting with Google Apps Script."
+        notes: [
+          "First AR hire. Documented and further developed collections processes.",
+          "Built out the policies that affected other departments.",
+          "Co-led a software implementation and was the functional lead for the software.",
+          "Managed 3 external vendors while managing projects involving internal collections, cash applications and the AR dispute team.",
+          "Automated reporting with Google Apps Script."
+        ]
       },
       {
         role: "Finance Assistant",
         company: "Affordable Art Fair",
         period: "2019-2020",
-        note: "AR, AP, and month-end close across Singapore, Australia, and Hong Kong."
+        notes: [
+          "AR, AP, reconciliation and month-end close across Singapore, Australia and Hong Kong."
+        ]
       }
     ],
 
+    educationHeading: "Education",
     education: [
-      "B.A. (Hons) Psychology, Nanyang Technological University",
-      "Specialist Diploma in Professional Accounting, Singapore Polytechnic"
+      { school: "Nanyang Technological\u00a0University", course: "B.A. (Hons) Psychology" },
+      { school: "Singapore Polytechnic", course: "Specialist Diploma in Professional Accounting" }
     ],
 
-    skills: ["NetSuite", "Salesforce", "Zuora", "Coupa", "Cforia", "Google Apps Script"],
+    softwareHeading: "Software Experience",
+    software: ["NetSuite", "Salesforce", "Zuora", "Coupa", "Cforia", "Google Apps Script"],
 
     requestHeading: "Request my resume",
     requestText: "Leave your details and I will email you a copy."
