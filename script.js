@@ -105,8 +105,9 @@
     house: '<path d="M-20 0L0 -17L20 0H16V18H5V8Q5 4 0 4T-5 8V18H-16V0Z" stroke="#fbf3e2" stroke-width="7" stroke-linejoin="round"/>',
     leaf: '<path d="M-19 17C-27 -5 -4 -23 18 -20Q23 -19 22 -14C23 9 3 25 -19 17Z"/>'
   };
-  /* cover colour, spine and edge colour */
-  var reds = [["#c23b3c", "#8c1014"], ["#a5252b", "#6f080c"], ["#b9463f", "#85201d"]];
+  /* cover colour, spine and edge colour, backing under the sticker. Blue is for unfinished (WIP) projects. */
+  var reds = [["#c23b3c", "#8c1014", "#fbe3da"], ["#a5252b", "#6f080c", "#fbe3da"]];
+  var blue = ["#3f6397", "#27406b", "#e1ecf1"];
   function bookArt(emblem, colours) {
     var cover = colours[0], dark = colours[1];
     return '<svg viewBox="0 0 240 290" aria-hidden="true">' +
@@ -122,70 +123,79 @@
   }
 
   S.projects.forEach(function (p, i) {
-    var colours = reds[i % reds.length];
-    /* Unfinished projects get a blue title */
-    var item = el("li", /^\(WIP\)/.test(p.description) ? "book wip" : "book");
+    var colours = /^\(WIP\)/.test(p.description) ? blue : reds[i % reds.length];
+    var item = el("li", "book");
     var id = "book-" + i;
+    ["cover", "spine", "tint"].forEach(function (n, k) { item.style.setProperty("--" + n, colours[k]); });
 
-    var cover = el("button", "closed");
+    var cover = el("button", "sticker");
     cover.type = "button";
     cover.setAttribute("aria-expanded", "false");
     cover.setAttribute("aria-controls", id);
-    var art = el("span", "art");
-    art.innerHTML = bookArt(p.emblem, colours);
-    art.appendChild(el("span", "label", p.title));
-    cover.appendChild(art);
-    cover.appendChild(el("span", "prompt", S.openBookPrompt));
+    var front = el("span", "front");
+    front.innerHTML = bookArt(p.emblem, colours);
+    front.appendChild(el("span", "label", p.title));
+    front.appendChild(el("span", "prompt", S.revealPrompt));
+    var flap = el("span", "flap");
+    flap.setAttribute("aria-hidden", "true");
+    cover.appendChild(front);
+    cover.appendChild(flap);
 
-    var open = el("article", "open");
-    open.id = id;
-    open.hidden = true;
-    var page = el("div", "leaf");
+    var under = el("article", "backing");
+    under.id = id;
     var heading = el("h3", "", p.title);
     heading.tabIndex = -1;
-    page.appendChild(heading);
+    under.appendChild(heading);
     if (p.image) {
       var img = el("img");
       img.src = p.image;
       img.alt = p.title + " screenshot";
-      page.appendChild(img);
+      under.appendChild(img);
     }
-    if (p.description) page.appendChild(el("p", "", p.description));
+    if (p.description) under.appendChild(el("p", "", p.description));
     (p.details || []).forEach(function (d) {
-      page.appendChild(el("h4", "", d.label));
-      page.appendChild(el("p", "", d.text));
+      under.appendChild(el("h4", "", d.label));
+      under.appendChild(el("p", "", d.text));
     });
     if (p.tags && p.tags.length) {
       var tags = el("ul", "tags");
       p.tags.forEach(function (t) { tags.appendChild(el("li", "", t)); });
-      page.appendChild(tags);
+      under.appendChild(tags);
     }
     if (p.demo || p.code) {
       var row = el("div", "links");
       if (p.demo) row.appendChild(link(p.demoLabel || p.title, p.demo));
       if (p.code) row.appendChild(link("Code", p.code));
-      page.appendChild(row);
+      under.appendChild(row);
     }
-    var shut = el("button", "shut", S.closeBookPrompt);
-    shut.type = "button";
-    page.appendChild(shut);
-    open.appendChild(page);
-    open.style.setProperty("--cover", colours[0]);
-    open.style.setProperty("--spine", colours[1]);
+    var back = el("button", "stick-back", S.stickBackPrompt);
+    back.type = "button";
+    under.appendChild(back);
 
+    var stage = el("div", "stage");
+    stage.appendChild(under);
+    stage.appendChild(cover);
+    item.appendChild(stage);
+
+    /* The height grows or shrinks while the sticker peels, so nothing jumps */
+    var timer;
     function set(isOpen) {
-      cover.setAttribute("aria-expanded", String(isOpen));
-      cover.hidden = isOpen;
-      open.hidden = !isOpen;
+      var from = stage.offsetHeight;
+      stage.style.height = "";
       item.classList.toggle("is-open", isOpen);
-      (isOpen ? heading : cover).focus({ preventScroll: true });
-      if (isOpen) item.scrollIntoView({ block: "nearest" });
+      cover.setAttribute("aria-expanded", String(isOpen));
+      var to = stage.offsetHeight;
+      stage.style.height = from + "px";
+      stage.offsetHeight;
+      stage.style.height = to + "px";
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        stage.style.height = "";
+        (isOpen ? heading : cover).focus({ preventScroll: true });
+      }, 700);
     }
     cover.addEventListener("click", function () { set(true); });
-    shut.addEventListener("click", function () { set(false); });
-
-    item.appendChild(cover);
-    item.appendChild(open);
+    back.addEventListener("click", function () { set(false); });
     $("book-list").appendChild(item);
   });
 

@@ -48,7 +48,8 @@ window.SITE = {
   formKey: "8a24064c-5cfa-4996-b6f0-a31d2f67a65c",
 
   /* ---------- Projects ----------
-     Each project is a book sticker that opens when tapped.
+     Each project is a book sticker that peels off when tapped.
+     A description starting with "(WIP)" gets a blue cover.
      Add a project by copying one block (from { to },) and pasting it below.
      emblem: picture on the cover: "basket", "plane", "house" or "leaf".
      description: a short line shown at the top of the open book, or "".
@@ -56,8 +57,7 @@ window.SITE = {
      demo / code: web addresses for the links, or "" to hide them.
      image: optional. Put a screenshot in the images folder, e.g. "images/tracker.png".
      Projects appear in the order listed. */
-  openBookPrompt: "Open the book",
-  closeBookPrompt: "Close the book",
+  stickBackPrompt: "Stick it back",
   projects: [
     {
       title: "Grocery Price Tracker",
@@ -70,7 +70,7 @@ window.SITE = {
         { label: "Next improvement", text: "A photo feature to scan price tags." }
       ],
       tags: ["Web app", "Japan"],
-      demo: "https://grocerypricetracker.vercel.app",
+      demo: "",
       demoLabel: "Open the app",
       code: "",
       image: ""
