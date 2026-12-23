@@ -27,7 +27,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .stk { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 8px; border-radius: 12px; text-decoration: none; }
 .die { max-width: 100%; height: auto; overflow: visible; }
 .kiss { fill: none; stroke: #b9a26c; stroke-width: 1.5; stroke-dasharray: 6 5; }
-.cap { outline: 1.5px dashed #b9a26c; outline-offset: 5px; padding: 6px 16px; border-radius: 999px; background: #fff; color: #25231f; font-size: 15px; font-weight: 700; white-space: nowrap; }
+.cap { padding: 6px 16px; border-radius: 999px; background: #fff; color: #25231f; font-size: 15px; font-weight: 700; white-space: nowrap; }
 .stk .die, .stk .cap { transition: translate .15s; }
 .stk:hover .die, .stk:hover .cap { translate: 0 -7px; }
 
