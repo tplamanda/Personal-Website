@@ -164,7 +164,13 @@
     }
     if (p.demo || p.code) {
       var row = el("div", "links");
-      if (p.demo) row.appendChild(link(p.demoLabel || p.title, p.demo));
+      if (p.demo) {
+        var demo = link(p.demoLabel || p.title, p.demo);
+        /* A new tab keeps this page open behind the demo */
+        demo.target = "_blank";
+        demo.rel = "noopener";
+        row.appendChild(demo);
+      }
       if (p.code) row.appendChild(link("Code", p.code));
       under.appendChild(row);
     }

@@ -70,8 +70,8 @@ window.SITE = {
         { label: "Next improvement", text: "A photo feature to scan price tags." }
       ],
       tags: ["Web app", "Japan"],
-      demo: "",
-      demoLabel: "Open the app",
+      demo: "demo/index.html",
+      demoLabel: "Try the demo",
       code: "",
       image: ""
     },
