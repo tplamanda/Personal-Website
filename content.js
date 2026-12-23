@@ -83,7 +83,7 @@ window.SITE = {
   resume: {
     heading: "Resume",
     summary: "Finance operations professional with about 5 years in accounts receivable and collections, mostly in SaaS. I enjoy automating reporting and improving finance processes, with strengths that run from policy design to software rollout.",
-    nextStep: "Next, I want to broaden into billing and analysis, and build more AI-native experience in process improvement and automation.",
+    nextStep: "Next, I want to broaden into billing and analysis, and build more AI-\u2060native experience in process improvement and automation.",
 
     experienceHeading: "Experience",
     experience: [
