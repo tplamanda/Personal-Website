@@ -48,7 +48,8 @@ window.SITE = {
   formKey: "8a24064c-5cfa-4996-b6f0-a31d2f67a65c",
 
   /* ---------- Projects ----------
-     Each project is a book sticker that peels off when tapped.
+     Each project is a book sticker that peels off when tapped,
+     then opens as a pop-up book.
      A description starting with "(WIP)" gets a blue cover.
      Add a project by copying one block (from { to },) and pasting it below.
      emblem: picture on the cover: "basket", "plane", "house" or "leaf".
@@ -57,7 +58,7 @@ window.SITE = {
      demo / code: web addresses for the links, or "" to hide them.
      image: optional. Put a screenshot in the images folder, e.g. "images/tracker.png".
      Projects appear in the order listed. */
-  stickBackPrompt: "Stick it back",
+  closeBookPrompt: "Close the book",
   projects: [
     {
       title: "Grocery Price Tracker",

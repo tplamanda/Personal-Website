@@ -42,7 +42,10 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .book { --k: 1.77; width: min(100%, 280px); transition: --k .7s ease-in-out; }
 .book:hover { --k: 1.68; }
 .book.is-open { --k: 0; }
-.stage { position: relative; transition: height .6s ease-in-out; }
+/* What is left on the sheet once the sticker is peeled off */
+.stage { position: relative; width: min(100%, 250px); margin: 0 auto; }
+.stage::before { content: ''; position: absolute; left: 6%; right: 5%; top: 3%; bottom: 5%; border: 2px dashed var(--cover); border-radius: 14px; background: var(--tint); opacity: 0; }
+.is-open .stage::before { opacity: 1; }
 .sticker { position: relative; overflow: hidden; display: block; width: min(100%, 250px); margin: 0 auto; padding: 0; border: 0; border-radius: 16px; background: none; color: #25231f; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .front { position: relative; display: block; clip-path: polygon(0 0, calc(var(--k) * 100%) 0, 0 calc(var(--k) * 100%)); }
 .front svg { display: block; width: 100%; height: auto; }
@@ -51,16 +54,34 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .front .prompt { position: absolute; left: 19%; right: 12%; top: 71%; color: #fbf3e2; font-size: 15px; font-weight: 700; }
 /* The peeled corner is the cover's own corner folded back along the line where the front ends */
 .sticker .flap { border-radius: 14px; background: #fff6df; translate: calc((var(--k) - 1) * 100%) calc((var(--k) - 1) * 100%); clip-path: polygon(0 0, calc((2 - var(--k)) * 100%) 0, 0 calc((2 - var(--k)) * 100%)); -webkit-mask: none; mask: none; }
-.backing { position: absolute; top: 0; left: 0; width: 100%; min-height: 302px; padding: 22px 20px 24px; border: 2px dashed var(--cover); border-radius: 16px; background: var(--tint); font-size: 16px; visibility: hidden; opacity: 0; transition: opacity .3s, visibility 0s .7s; }
-.is-open .backing { position: relative; visibility: visible; opacity: 1; transition: opacity .4s .2s; }
-.is-open .sticker { position: absolute; top: 0; left: 0; right: 0; visibility: hidden; pointer-events: none; transition: visibility 0s .7s; }
-.backing h3 { margin: 0 0 12px; font-size: 22px; }
-.backing h4 { margin: 14px 0 0; color: var(--spine); font-size: 15px; }
-.backing p { margin: 2px 0 0; }
-.backing img { display: block; width: 100%; border-radius: 8px; margin-bottom: 10px; }
-.backing .tags li { background: #fffaf0; }
-.backing .links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px; font-weight: 700; }
-.stick-back { display: block; min-height: 44px; margin-top: 18px; padding: 0 20px; border: 2px solid var(--spine); border-radius: 999px; background: none; color: var(--spine); font: 700 15px 'Zen Kaku Gothic New', sans-serif; cursor: pointer; }
+.is-open .sticker { visibility: hidden; transition: visibility 0s .7s; }
+/* The pop-up book: two pages side by side, stacked on a phone */
+.open-book { width: min(760px, calc(100% - 24px)); max-width: none; max-height: calc(100% - 24px); padding: 0 10px 14px; overflow: auto; border: 0; border-bottom: 6px solid var(--spine); border-radius: 18px; background: var(--cover); color: #25231f; }
+.open-book[open] { animation: open-up .35s ease-out; }
+.open-book::backdrop { background: rgba(37,35,31,.55); }
+body:has(.open-book[open]) { overflow: hidden; }
+.spread { display: grid; grid-template-columns: 1fr 1fr; min-height: 340px; border-bottom: 9px double #d6b98c; border-radius: 0 0 14px 14px; background: #fffaf0; font-size: 16px; }
+.page-left, .page-right { padding: 26px 26px 28px; }
+.page-left { background: linear-gradient(270deg, #e6d3ad, #fffaf0 36px); border-right: 1px solid #d6b98c; }
+.page-right { display: flex; flex-direction: column; align-items: flex-start; background: linear-gradient(90deg, #e6d3ad, #fffaf0 36px); }
+.spread h3 { margin: 0 0 14px; font-size: 24px; }
+.spread h3:focus { outline: none; }
+.spread h4 { margin: 0; color: var(--spine); font-size: 15px; }
+.spread p { margin: 2px 0 14px; }
+.spread img { display: block; width: 100%; border-radius: 8px; margin-bottom: 10px; }
+.spread .picture { align-self: center; margin: auto 0; }
+.spread .picture svg { display: block; width: 130px; height: 130px; }
+.spread .links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; font-weight: 700; }
+.shut { min-height: 44px; margin-top: auto; align-self: flex-end; padding: 0 20px; border: 2px solid var(--spine); border-radius: 999px; background: none; color: var(--spine); font: 700 15px 'Zen Kaku Gothic New', sans-serif; cursor: pointer; }
+.spread .links + .shut, .spread .tags + .shut { margin-top: auto; }
+.page-right > :nth-last-child(2) { margin-bottom: 22px; }
+@media (max-width: 620px) {
+  .spread { grid-template-columns: 1fr; min-height: 0; }
+  .page-left, .page-right { padding: 22px 20px; background: #fffaf0; }
+  .page-left { border-right: 0; border-bottom: 1px solid #d6b98c; background: linear-gradient(0deg, #ecdcbc, #fffaf0 26px); }
+  .page-right { background: linear-gradient(180deg, #ecdcbc, #fffaf0 26px); }
+  .spread .picture { margin: 0 auto 18px; }
+}
 .facts { margin: 0; padding: 0; gap: 16px; list-style: none; }
 /* Peel to reveal on a climbing hold: --k is where the fold sits, from 1.6 (stuck down) to 0 (peeled off) */
 @property --k { syntax: '<number>'; inherits: true; initial-value: 1.6; }
@@ -102,8 +123,9 @@ input[type="text"], input[type="email"] { width: 100%; min-height: 44px; padding
 .status.err { color: #9b2a1e; }
 .status.ok { color: #17503a; }
 
+@keyframes open-up { from { opacity: 0; transform: scale(.85) rotateX(14deg); } to { opacity: 1; transform: none; } }
 @keyframes pop { from { transform: scale(.94); } to { transform: scale(1); } }
-@media (prefers-reduced-motion: reduce) { .sheet { animation: none; } .book, .stage, .backing, .is-open .backing { transition: none; } .fact, .under, .fact[aria-pressed="true"] .under { transition: none; } .stk .die, .stk .cap { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .sheet, .open-book[open] { animation: none; } .book { transition: none; } .fact, .under, .fact[aria-pressed="true"] .under { transition: none; } .stk .die, .stk .cap { transition: none; } }
 /* Keyboard focus: a ring that follows the hold, not a box around it */
 .fact { position: relative; -webkit-tap-highlight-color: transparent; }
 .fact:focus-visible { outline: none; }

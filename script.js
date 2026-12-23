@@ -130,8 +130,7 @@
 
     var cover = el("button", "sticker");
     cover.type = "button";
-    cover.setAttribute("aria-expanded", "false");
-    cover.setAttribute("aria-controls", id);
+    cover.setAttribute("aria-haspopup", "dialog");
     var front = el("span", "front");
     front.innerHTML = bookArt(p.emblem, colours);
     front.appendChild(el("span", "label", p.title));
@@ -141,26 +140,39 @@
     cover.appendChild(front);
     cover.appendChild(flap);
 
-    var under = el("article", "backing");
-    under.id = id;
+    /* The pop-up book: title and first section on the left page, the rest on the right */
+    var dialog = el("dialog", "open-book");
+    dialog.id = id;
+    dialog.setAttribute("aria-labelledby", id + "-title");
+    var spread = el("div", "spread");
+    var left = el("div", "page-left"), right = el("div", "page-right");
     var heading = el("h3", "", p.title);
+    heading.id = id + "-title";
     heading.tabIndex = -1;
-    under.appendChild(heading);
+    heading.autofocus = true;
+    left.appendChild(heading);
     if (p.image) {
       var img = el("img");
       img.src = p.image;
       img.alt = p.title + " screenshot";
-      under.appendChild(img);
+      left.appendChild(img);
     }
-    if (p.description) under.appendChild(el("p", "", p.description));
-    (p.details || []).forEach(function (d) {
-      under.appendChild(el("h4", "", d.label));
-      under.appendChild(el("p", "", d.text));
+    if (p.description) left.appendChild(el("p", "", p.description));
+    (p.details || []).forEach(function (d, n) {
+      var side = n === 0 ? left : right;
+      side.appendChild(el("h4", "", d.label));
+      side.appendChild(el("p", "", d.text));
     });
+    if (!(p.details || []).length) {
+      var picture = el("div", "picture");
+      picture.innerHTML = '<svg viewBox="-32 -32 64 64" aria-hidden="true" fill="' + colours[0] + '">' +
+        (emblems[p.emblem] || emblems.leaf).replace(/#fbf3e2/g, colours[0]) + '</svg>';
+      right.appendChild(picture);
+    }
     if (p.tags && p.tags.length) {
       var tags = el("ul", "tags");
       p.tags.forEach(function (t) { tags.appendChild(el("li", "", t)); });
-      under.appendChild(tags);
+      right.appendChild(tags);
     }
     if (p.demo || p.code) {
       var row = el("div", "links");
@@ -172,36 +184,43 @@
         row.appendChild(demo);
       }
       if (p.code) row.appendChild(link("Code", p.code));
-      under.appendChild(row);
+      right.appendChild(row);
     }
-    var back = el("button", "stick-back", S.stickBackPrompt);
-    back.type = "button";
-    under.appendChild(back);
+    var shut = el("button", "shut", S.closeBookPrompt);
+    shut.type = "button";
+    right.appendChild(shut);
+    spread.appendChild(left);
+    spread.appendChild(right);
+    dialog.appendChild(spread);
 
     var stage = el("div", "stage");
-    stage.appendChild(under);
     stage.appendChild(cover);
     item.appendChild(stage);
+    item.appendChild(dialog);
 
-    /* The height grows or shrinks while the sticker peels, so nothing jumps */
+    /* Peel first, then open the book. Closing it sticks the sticker back on. */
     var timer;
-    function set(isOpen) {
-      var from = stage.offsetHeight;
-      stage.style.height = "";
-      item.classList.toggle("is-open", isOpen);
-      cover.setAttribute("aria-expanded", String(isOpen));
-      var to = stage.offsetHeight;
-      stage.style.height = from + "px";
-      stage.offsetHeight;
-      stage.style.height = to + "px";
+    function stickBack() {
       clearTimeout(timer);
-      timer = setTimeout(function () {
-        stage.style.height = "";
-        (isOpen ? heading : cover).focus({ preventScroll: true });
-      }, 700);
+      item.classList.remove("is-open");
     }
-    cover.addEventListener("click", function () { set(true); });
-    back.addEventListener("click", function () { set(false); });
+    cover.addEventListener("click", function () {
+      item.classList.add("is-open");
+      var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      timer = setTimeout(function () { dialog.showModal(); }, still ? 0 : 550);
+    });
+    function close() {
+      stickBack();
+      if (dialog.open) dialog.close();
+    }
+    shut.addEventListener("click", close);
+    /* A tap outside the book closes it too */
+    dialog.addEventListener("click", function (ev) { if (ev.target === dialog) close(); });
+    dialog.addEventListener("close", function () {
+      stickBack();
+      if (!item.closest(".page").hidden) cover.focus({ preventScroll: true });
+    });
+    window.addEventListener("hashchange", close);
     $("book-list").appendChild(item);
   });
 
