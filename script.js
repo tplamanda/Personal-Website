@@ -200,4 +200,47 @@
       })
       .then(function () { btn.disabled = false; btn.textContent = "Request resume"; });
   });
+
+  /* Stickers peel up at the lower right corner on hover, focus or press */
+  var NS = "http://www.w3.org/2000/svg";
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  Array.prototype.forEach.call(document.querySelectorAll(".stk"), function (a, i) {
+    var svg = a.querySelector(".die"), art = svg.querySelector(".art");
+    var fold = +svg.getAttribute("data-fold");
+    function make(tag, attrs, parent) {
+      var e = document.createElementNS(NS, tag);
+      for (var k in attrs) e.setAttribute(k, attrs[k]);
+      parent.appendChild(e);
+      return e;
+    }
+    /* Everything above and left of the fold line stays stuck down */
+    var clip = make("clipPath", { id: "keep-" + i, clipPathUnits: "userSpaceOnUse" }, svg);
+    var keep = make("polygon", {}, clip);
+    var stuck = make("g", { "clip-path": "url(#keep-" + i + ")" }, svg);
+    stuck.appendChild(art);
+    /* The flap is the same shape mirrored over the fold, showing its backing */
+    var flap = make("g", { "clip-path": "url(#keep-" + i + ")" }, svg);
+    var back = make("use", { href: "#die-" + i }, make("g", { filter: "url(#backing)" }, flap));
+
+    var depth = 0, frame;
+    function draw() {
+      var c = depth ? fold + 24 - depth : 900;
+      keep.setAttribute("points", "-60,-60 " + (c + 60) + ",-60 -60," + (c + 60));
+      back.setAttribute("transform", "matrix(0 -1 -1 0 " + c + " " + c + ")");
+      flap.style.display = depth ? "" : "none";
+    }
+    function peel(to) {
+      cancelAnimationFrame(frame);
+      if (still) { depth = to; draw(); return; }
+      (function step() {
+        depth += (to - depth) * 0.22;
+        if (Math.abs(to - depth) < 0.6) depth = to;
+        draw();
+        if (depth !== to) frame = requestAnimationFrame(step);
+      })();
+    }
+    ["pointerenter", "focus", "pointerdown"].forEach(function (t) { a.addEventListener(t, function () { peel(56); }); });
+    ["pointerleave", "blur", "pointercancel", "click"].forEach(function (t) { a.addEventListener(t, function () { peel(0); }); });
+    draw();
+  });
 })();
