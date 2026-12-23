@@ -42,15 +42,34 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .book { --k: 1.77; width: min(100%, 280px); transition: --k .7s ease-in-out; }
 .book:hover { --k: 1.68; }
 .book.is-open { --k: 0; }
+/* Scattered like a sticker sheet: each book has its own size, tilt and place */
+#projects { position: relative; overflow: hidden; }
+#projects > :not(.deco) { position: relative; }
+.deco { position: absolute; pointer-events: none; }
+.books { padding: 8px 0; }
+.book:nth-child(4n+1) { --size: 250px; --tilt: -8deg; }
+.book:nth-child(4n+2) { --size: 218px; --tilt: 7deg; margin-top: 44px; }
+.book:nth-child(4n+3) { --size: 210px; --tilt: 5deg; margin-top: -6px; }
+.book:nth-child(4n) { --size: 236px; --tilt: -5deg; margin-top: 18px; }
+.stage { rotate: var(--tilt); }
+/* White die-cut edge, as on the home stickers */
+.sticker { filter: drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff); }
+@media (max-width: 620px) {
+  .books { flex-direction: column; align-items: stretch; gap: 26px; }
+  .book { width: 100%; margin-top: 0 !important; }
+  .book .stage { width: min(88%, var(--size)); }
+  .book:nth-child(odd) .stage { margin-left: 4px; }
+  .book:nth-child(even) .stage { margin-right: 4px; }
+}
 /* What is left on the sheet once the sticker is peeled off */
-.stage { position: relative; width: min(100%, 250px); margin: 0 auto; }
+.stage { position: relative; width: min(100%, var(--size)); margin: 0 auto; }
 .stage::before { content: ''; position: absolute; left: 6%; right: 5%; top: 3%; bottom: 5%; border: 2px dashed var(--cover); border-radius: 14px; background: var(--tint); opacity: 0; }
 .is-open .stage::before { opacity: 1; }
-.sticker { position: relative; overflow: hidden; display: block; width: min(100%, 250px); margin: 0 auto; padding: 0; border: 0; border-radius: 16px; background: none; color: #25231f; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sticker { position: relative; overflow: hidden; display: block; width: 100%; margin: 0 auto; padding: 0; border: 0; border-radius: 16px; background: none; color: #25231f; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .front { position: relative; display: block; clip-path: polygon(0 0, calc(var(--k) * 100%) 0, 0 calc(var(--k) * 100%)); }
 .front svg { display: block; width: 100%; height: auto; }
 /* The label box lines up with the cream label drawn on the cover */
-.front .label { position: absolute; left: 25.8%; top: 10.3%; width: 55%; height: 31.7%; display: flex; align-items: center; justify-content: center; padding: 2px 6px; font: 600 clamp(15px, 4.6vw, 18px)/1.3 'Shippori Mincho', Georgia, serif; color: #17503a; text-wrap: balance; }
+.front .label { position: absolute; left: 25.8%; top: 10.3%; width: 55%; height: 31.7%; display: flex; align-items: center; justify-content: center; padding: 2px 6px; font: 600 clamp(13px, 4.3vw, 18px)/1.3 'Shippori Mincho', Georgia, serif; color: #17503a; text-wrap: balance; }
 .front .prompt { position: absolute; left: 19%; right: 12%; top: 71%; color: #fbf3e2; font-size: 15px; font-weight: 700; }
 /* The peeled corner is the cover's own corner folded back along the line where the front ends */
 .sticker .flap { border-radius: 14px; background: #fff6df; translate: calc((var(--k) - 1) * 100%) calc((var(--k) - 1) * 100%); clip-path: polygon(0 0, calc((2 - var(--k)) * 100%) 0, 0 calc((2 - var(--k)) * 100%)); -webkit-mask: none; mask: none; }

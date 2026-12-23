@@ -108,7 +108,14 @@
   /* cover colour, spine and edge colour, backing under the sticker. Blue is for unfinished (WIP) projects. */
   var reds = [["#c23b3c", "#8c1014", "#fbe3da"], ["#a5252b", "#6f080c", "#fbe3da"]];
   var blue = ["#3f6397", "#27406b", "#e1ecf1"];
-  function bookArt(emblem, colours) {
+  /* Extra details so no two books are alike: a strap, a gold corner, an elastic band */
+  var trims = [
+    '',
+    '<path d="M176 138H216Q222 138 222 146V158Q222 166 216 166H176Q168 166 168 152T176 138Z" fill="DARK"/><circle cx="182" cy="152" r="6" fill="#f5c542"/>',
+    '<path d="M170 8H198Q210 8 210 20V48Z" fill="#f5c542"/>',
+    '<path d="M198 8H206V244H198Z" fill="#f5c542"/>'
+  ];
+  function bookArt(emblem, colours, trim) {
     var cover = colours[0], dark = colours[1];
     return '<svg viewBox="0 0 240 290" aria-hidden="true">' +
       '<rect x="30" y="20" width="198" height="254" rx="14" fill="' + dark + '"/>' +
@@ -118,6 +125,7 @@
       '<rect x="14" y="8" width="196" height="236" rx="12" fill="' + cover + '"/>' +
       '<path d="M26 8H46V244H26Q14 244 14 232V20Q14 8 26 8Z" fill="' + dark + '"/>' +
       '<path d="M14 42H46M14 52H46M14 200H46M14 210H46" stroke="#f5c542" stroke-width="3"/>' +
+      trim.replace("DARK", dark) +
       '<rect x="62" y="30" width="132" height="92" rx="10" fill="#fbf3e2"/>' +
       '<g transform="translate(128 174)" fill="#fbf3e2">' + (emblems[emblem] || emblems.leaf) + '</g></svg>';
   }
@@ -132,7 +140,7 @@
     cover.type = "button";
     cover.setAttribute("aria-haspopup", "dialog");
     var front = el("span", "front");
-    front.innerHTML = bookArt(p.emblem, colours);
+    front.innerHTML = bookArt(p.emblem, colours, trims[i % trims.length]);
     front.appendChild(el("span", "label", p.title));
     front.appendChild(el("span", "prompt", S.revealPrompt));
     var flap = el("span", "flap");
@@ -222,6 +230,21 @@
     });
     window.addEventListener("hashchange", close);
     $("book-list").appendChild(item);
+  });
+
+  /* Copy a few of the home sheet's cat heads, flowers and leaves behind the books */
+  var drawings = document.querySelectorAll("#home .board > svg");
+  [
+    [0, "78%", "3%", 12], [8, "4%", "17%", -10], [21, "86%", "29%", 30],
+    [2, "3%", "49%", -8], [13, "88%", "60%", 0], [23, "2%", "76%", -30], [1, "87%", "92%", 10]
+  ].forEach(function (d) {
+    if (!drawings[d[0]]) return;
+    var s = drawings[d[0]].cloneNode(true);
+    s.setAttribute("class", "deco");
+    s.style.left = d[1];
+    s.style.top = d[2];
+    s.style.transform = "rotate(" + d[3] + "deg)";
+    $("projects").insertBefore(s, $("projects").firstChild);
   });
 
   /* Resume */
