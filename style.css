@@ -19,11 +19,6 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .about-links { gap: 14px; margin-top: 20px; }
 .about-links .round { border: 2px solid #e6dcc6; }
 
-/* The whole main page is cut like one big sticker: white edge, round corners, a dashed cut line inside */
-.home { position: relative; overflow: hidden; border: 12px solid #fff; border-radius: 34px; outline: 1px solid #d3c3a0; }
-.home::after { content: ''; position: absolute; inset: 6px; border: 2px dashed #d3c3a0; border-radius: 18px; pointer-events: none; }
-.home .band { border-radius: 22px 22px 0 0; padding: 18px 28px; }
-@media (max-width: 500px) { .home .band { gap: 8px; padding: 16px; } .home .brand { font-size: 24px; } .home .round-links { gap: 8px; } .home .round { width: 46px; height: 46px; } }
 .board { position: relative; overflow: hidden; padding: 32px 20px 40px; }
 .hero { position: relative; max-width: 600px; margin: 0 auto 32px; text-align: center; }
 .hero h1 { margin: 0 0 8px; white-space: nowrap; font-size: clamp(17px, 4.7vw, 34px); }
@@ -31,7 +26,8 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .stickers { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px; }
 .stk { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 8px; border-radius: 12px; text-decoration: none; }
 .die { max-width: 100%; height: auto; overflow: visible; }
-.cap { padding: 6px 16px; border-radius: 999px; background: #fff; color: #25231f; font-size: 15px; font-weight: 700; white-space: nowrap; }
+.kiss { fill: none; stroke: #b9a26c; stroke-width: 1.5; stroke-dasharray: 6 5; }
+.cap { outline: 1.5px dashed #b9a26c; outline-offset: 5px; padding: 6px 16px; border-radius: 999px; background: #fff; color: #25231f; font-size: 15px; font-weight: 700; white-space: nowrap; }
 .stk .die, .stk .cap { transition: translate .15s; }
 .stk:hover .die, .stk:hover .cap { translate: 0 -7px; }
 
