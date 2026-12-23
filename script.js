@@ -126,6 +126,8 @@
   var R = S.resume;
   $("resume-heading").textContent = R.heading;
   $("resume-summary").textContent = R.summary;
+  $("resume-next").textContent = R.nextStep || "";
+  $("resume-next").hidden = !R.nextStep;
   R.experience.forEach(function (j) {
     var d = el("div", "job");
     var head = el("div");
