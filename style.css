@@ -56,11 +56,11 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .sticker .flap { border-radius: 14px; background: #fff6df; translate: calc((var(--k) - 1) * 100%) calc((var(--k) - 1) * 100%); clip-path: polygon(0 0, calc((2 - var(--k)) * 100%) 0, 0 calc((2 - var(--k)) * 100%)); -webkit-mask: none; mask: none; }
 .is-open .sticker { visibility: hidden; transition: visibility 0s .7s; }
 /* The pop-up book: two pages side by side, stacked on a phone */
-.open-book { width: min(760px, calc(100% - 24px)); max-width: none; max-height: calc(100% - 24px); padding: 0 10px 14px; overflow: auto; border: 0; border-bottom: 6px solid var(--spine); border-radius: 18px; background: var(--cover); color: #25231f; }
+.open-book { width: min(760px, calc(100% - 24px)); max-width: none; max-height: calc(100% - 24px); padding: 10px 10px 14px; overflow: auto; border: 0; border-bottom: 6px solid var(--spine); border-radius: 18px; background: var(--cover); color: #25231f; }
 .open-book[open] { animation: open-up .35s ease-out; }
 .open-book::backdrop { background: rgba(37,35,31,.55); }
 body:has(.open-book[open]) { overflow: hidden; }
-.spread { display: grid; grid-template-columns: 1fr 1fr; min-height: 340px; border-bottom: 9px double #d6b98c; border-radius: 0 0 14px 14px; background: #fffaf0; font-size: 16px; }
+.spread { display: grid; grid-template-columns: 1fr 1fr; min-height: 340px; border-bottom: 9px double #d6b98c; border-radius: 10px 10px 14px 14px; overflow: hidden; background: #fffaf0; font-size: 16px; }
 .page-left, .page-right { padding: 26px 26px 28px; }
 .page-left { background: linear-gradient(270deg, #e6d3ad, #fffaf0 36px); border-right: 1px solid #d6b98c; }
 .page-right { display: flex; flex-direction: column; align-items: flex-start; background: linear-gradient(90deg, #e6d3ad, #fffaf0 36px); }
