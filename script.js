@@ -98,13 +98,7 @@
     $("fact-cards").appendChild(item);
   });
 
-  /* Original book drawings for the projects. Emblems sit on the cover in cream. */
-  var emblems = {
-    basket: '<path d="M-20 -3H20Q24 -3 23 1L18 16Q17 20 12 20H-12Q-17 20 -18 16L-23 1Q-24 -3 -20 -3Z"/><path d="M-12 -4C-10 -25 10 -25 12 -4" fill="none" stroke="#fbf3e2" stroke-width="6" stroke-linecap="round"/>',
-    plane: '<path d="M-22 -3L21 -18L10 17L0 8L-8 15L-8 3Z" stroke="#fbf3e2" stroke-width="7" stroke-linejoin="round"/>',
-    house: '<path d="M-20 0L0 -17L20 0H16V18H5V8Q5 4 0 4T-5 8V18H-16V0Z" stroke="#fbf3e2" stroke-width="7" stroke-linejoin="round"/>',
-    leaf: '<path d="M-19 17C-27 -5 -4 -23 18 -20Q23 -19 22 -14C23 9 3 25 -19 17Z"/>'
-  };
+  /* Original book drawings for the projects */
   /* cover colour, spine and edge colour, backing under the sticker. Blue is for unfinished (WIP) projects. */
   var reds = [["#c23b3c", "#8c1014", "#fbe3da"], ["#a5252b", "#6f080c", "#fbe3da"]];
   var blue = ["#3f6397", "#27406b", "#e1ecf1"];
@@ -115,19 +109,23 @@
     '<path d="M170 8H198Q210 8 210 20V48Z" fill="#f5c542"/>',
     '<path d="M198 8H206V244H198Z" fill="#f5c542"/>'
   ];
-  function bookArt(emblem, colours, trim) {
+  function bookArt(colours, trim) {
     var cover = colours[0], dark = colours[1];
-    return '<svg viewBox="0 0 240 290" aria-hidden="true">' +
+    /* Die-cut sticker border: the covers drawn first with a wide white edge and a fine line round it */
+    var shape = '<rect x="30" y="20" width="198" height="254" rx="14"/><rect x="14" y="8" width="196" height="236" rx="12"/>';
+    return '<svg viewBox="0 -4 242 290" aria-hidden="true">' +
+      '<g fill="#cdbb93" stroke="#cdbb93" stroke-width="19" stroke-linejoin="round">' + shape + '</g>' +
+      '<g fill="#fff" stroke="#fff" stroke-width="16" stroke-linejoin="round">' + shape + '</g>' +
       '<rect x="30" y="20" width="198" height="254" rx="14" fill="' + dark + '"/>' +
       '<rect x="34" y="22" width="186" height="242" rx="6" fill="#fbf0da"/>' +
       '<path d="M40 248H216M40 255H216M212 30V250" stroke="#d6b98c" stroke-width="2" fill="none"/>' +
-      '<path d="M166 236V286L177 275L188 286V236Z" fill="#f5c542"/>' +
+      '<path d="M166 236V272L177 262L188 272V236Z" fill="#f5c542"/>' +
       '<rect x="14" y="8" width="196" height="236" rx="12" fill="' + cover + '"/>' +
       '<path d="M26 8H46V244H26Q14 244 14 232V20Q14 8 26 8Z" fill="' + dark + '"/>' +
       '<path d="M14 42H46M14 52H46M14 200H46M14 210H46" stroke="#f5c542" stroke-width="3"/>' +
       trim.replace("DARK", dark) +
       '<rect x="62" y="30" width="132" height="92" rx="10" fill="#fbf3e2"/>' +
-      '<g transform="translate(128 174)" fill="#fbf3e2">' + (emblems[emblem] || emblems.leaf) + '</g></svg>';
+      '</svg>';
   }
 
   S.projects.forEach(function (p, i) {
@@ -140,7 +138,7 @@
     cover.type = "button";
     cover.setAttribute("aria-haspopup", "dialog");
     var front = el("span", "front");
-    front.innerHTML = bookArt(p.emblem, colours, trims[i % trims.length]);
+    front.innerHTML = bookArt(colours, trims[i % trims.length]);
     front.appendChild(el("span", "label", p.title));
     front.appendChild(el("span", "prompt", S.revealPrompt));
     var flap = el("span", "flap");
@@ -171,12 +169,6 @@
       side.appendChild(el("h4", "", d.label));
       side.appendChild(el("p", "", d.text));
     });
-    if (!(p.details || []).length) {
-      var picture = el("div", "picture");
-      picture.innerHTML = '<svg viewBox="-32 -32 64 64" aria-hidden="true" fill="' + colours[0] + '">' +
-        (emblems[p.emblem] || emblems.leaf).replace(/#fbf3e2/g, colours[0]) + '</svg>';
-      right.appendChild(picture);
-    }
     if (p.tags && p.tags.length) {
       var tags = el("ul", "tags");
       p.tags.forEach(function (t) { tags.appendChild(el("li", "", t)); });
@@ -230,21 +222,6 @@
     });
     window.addEventListener("hashchange", close);
     $("book-list").appendChild(item);
-  });
-
-  /* Copy a few of the home sheet's cat heads, flowers and leaves behind the books */
-  var drawings = document.querySelectorAll("#home .board > svg");
-  [
-    [0, "78%", "3%", 12], [8, "4%", "17%", -10], [21, "86%", "29%", 30],
-    [2, "3%", "49%", -8], [13, "88%", "60%", 0], [23, "2%", "76%", -30], [1, "87%", "92%", 10]
-  ].forEach(function (d) {
-    if (!drawings[d[0]]) return;
-    var s = drawings[d[0]].cloneNode(true);
-    s.setAttribute("class", "deco");
-    s.style.left = d[1];
-    s.style.top = d[2];
-    s.style.transform = "rotate(" + d[3] + "deg)";
-    $("projects").insertBefore(s, $("projects").firstChild);
   });
 
   /* Resume */

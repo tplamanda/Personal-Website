@@ -52,7 +52,6 @@ window.SITE = {
      then opens as a pop-up book.
      A description starting with "(WIP)" gets a blue cover.
      Add a project by copying one block (from { to },) and pasting it below.
-     emblem: picture on the cover: "basket", "plane", "house" or "leaf".
      description: a short line shown at the top of the open book, or "".
      details: headed paragraphs, or [] for none.
      demo / code: web addresses for the links, or "" to hide them.
@@ -62,7 +61,6 @@ window.SITE = {
   projects: [
     {
       title: "Grocery Price Tracker",
-      emblem: "basket",
       description: "",
       details: [
         { label: "Problem", text: "In Singapore, I saved the prices of household products from different shops and brands in my Notes app so I could compare them." },
@@ -78,7 +76,6 @@ window.SITE = {
     },
     {
       title: "Telegram Receipt Bot",
-      emblem: "plane",
       description: "",
       details: [
         { label: "Problem", text: "My statements in Japan list Japanese vendor names, so at the end of the month I often wasn't sure what each charge was for. Matching receipts to amounts took a lot of time, and my partner and I had no shared payment card for shared items." },
@@ -94,7 +91,6 @@ window.SITE = {
     },
     {
       title: "Guesthouse",
-      emblem: "house",
       description: "(WIP) For friends and family who wish to stay with us in Japan",
       details: [],
       tags: [],
@@ -104,7 +100,6 @@ window.SITE = {
     },
     {
       title: "PharmaFun",
-      emblem: "leaf",
       description: "(WIP) A game to recommend Japanese pharmacy products to friends visiting",
       details: [],
       tags: [],
