@@ -62,7 +62,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 /* The peeled corner is the hold's own corner folded back along the line where the cover ends */
 .flap { position: absolute; inset: 0; pointer-events: none; background: #fff6df; translate: calc((var(--k) - 1) * 100%) calc((var(--k) - 1) * 100%); -webkit-mask: var(--mirror) center / 100% 100% no-repeat; mask: var(--mirror) center / 100% 100% no-repeat; clip-path: polygon(0 0, calc((2 - var(--k)) * 100%) 0, 0 calc((2 - var(--k)) * 100%)); }
 
-.next-step { color: #17503a; font-weight: 700; text-wrap: balance; }
+.next-step { font-style: italic; color: #17503a; font-weight: 700; text-wrap: balance; }
 .job .period { display: block; font-size: 14px; color: #5a554c; }
 .job { margin-bottom: 18px; }
 .job .plain { margin-top: 6px; }
