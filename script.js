@@ -100,10 +100,10 @@
 
   /* Original book drawings for the projects. Emblems sit on the cover in cream. */
   var emblems = {
-    basket: '<path d="M-22 -4H22L16 20H-16Z"/><path d="M-12 -4Q0 -30 12 -4" fill="none" stroke="#fbf3e2" stroke-width="5" stroke-linecap="round"/>',
-    plane: '<path d="M-26 -2L26 -20L12 20L0 8L-8 18L-8 4Z"/>',
-    house: '<path d="M-24 0L0 -20L24 0H17V20H5V7H-5V20H-17V0Z"/>',
-    leaf: '<path d="M-20 18C-24 -10 0 -22 22 -20C22 4 8 22 -20 18Z"/>'
+    basket: '<path d="M-20 -3H20Q24 -3 23 1L18 16Q17 20 12 20H-12Q-17 20 -18 16L-23 1Q-24 -3 -20 -3Z"/><path d="M-12 -4C-10 -25 10 -25 12 -4" fill="none" stroke="#fbf3e2" stroke-width="6" stroke-linecap="round"/>',
+    plane: '<path d="M-22 -3L21 -18L10 17L0 8L-8 15L-8 3Z" stroke="#fbf3e2" stroke-width="7" stroke-linejoin="round"/>',
+    house: '<path d="M-20 0L0 -17L20 0H16V18H5V8Q5 4 0 4T-5 8V18H-16V0Z" stroke="#fbf3e2" stroke-width="7" stroke-linejoin="round"/>',
+    leaf: '<path d="M-19 17C-27 -5 -4 -23 18 -20Q23 -19 22 -14C23 9 3 25 -19 17Z"/>'
   };
   /* cover colour, spine and edge colour */
   var reds = [["#c23b3c", "#8c1014"], ["#a5252b", "#6f080c"], ["#b9463f", "#85201d"]];
@@ -123,15 +123,18 @@
 
   S.projects.forEach(function (p, i) {
     var colours = reds[i % reds.length];
-    var item = el("li", "book");
+    /* Unfinished projects get a blue title */
+    var item = el("li", /^\(WIP\)/.test(p.description) ? "book wip" : "book");
     var id = "book-" + i;
 
     var cover = el("button", "closed");
     cover.type = "button";
     cover.setAttribute("aria-expanded", "false");
     cover.setAttribute("aria-controls", id);
-    cover.innerHTML = bookArt(p.emblem, colours);
-    cover.appendChild(el("span", "label", p.title));
+    var art = el("span", "art");
+    art.innerHTML = bookArt(p.emblem, colours);
+    art.appendChild(el("span", "label", p.title));
+    cover.appendChild(art);
     cover.appendChild(el("span", "prompt", S.openBookPrompt));
 
     var open = el("article", "open");
