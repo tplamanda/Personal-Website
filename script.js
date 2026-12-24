@@ -53,49 +53,59 @@
     locationList.appendChild(dd);
   });
 
-  /* Climbing holds for the fun fact cards, used in turn. d is the outline on a
-     100 x 100 square. facets are the rock's flat faces, grip is where fingers go. */
+  /* Competition-style volumes for the fun fact cards, used in turn. d is the outline
+     on a 100 x 100 square. smooth is the glossy untextured side, hump the raised
+     middle, gloss the light reflections and screws the fixings round the rim. */
   var holds = [
-    /* Jug: a chunky rock with one deep scoop */
-    { d: "M6 30Q6 22 14 18L32 7Q39 3 48 4L73 8Q82 9 86 16L96 38Q99 45 96 53L92 77Q90 87 81 90L54 98Q45 100 37 96L13 86Q5 82 4 73L2 47Q2 39 6 30Z",
-      fill: "#f0a48c", dark: "#c9654d", tint: "#fbe3da", height: 284, top: 108,
-      facets: ["M2 46L14 18 40 4 30 22 12 48Z", "M96 38L99 56 90 88 74 70 84 46Z", "M13 86L34 78 66 84 54 98 37 96Z"],
-      grip: "M20 24Q34 11 55 14T81 25Q72 36 50 35T20 24Z" },
-    /* Crimp: a wide, flat ledge with a thin edge */
-    { d: "M2 36Q3 28 11 25L27 21 38 9Q43 4 52 6L63 13 87 16Q96 19 98 29L96 46 99 66Q99 74 92 79L82 92Q76 97 67 95L40 88 19 95Q10 96 8 88L5 68 1 57Z",
-      fill: "#8faebd", dark: "#53788b", tint: "#e1ecf1", height: 244, top: 88,
-      facets: ["M2 36L27 21 38 9 40 24 8 50Z", "M98 29L96 46 99 68 82 92 80 62 88 38Z", "M19 95L30 78 52 80 40 88Z"],
-      grip: "M13 29L44 24 62 28 86 24 89 31 63 37 43 33 17 38Z" },
-    /* Pocket: a rounded boulder with two finger holes */
-    { d: "M37 3Q46 0 56 3L79 12Q88 16 90 26L97 60Q100 71 95 80L87 90Q81 97 71 97L31 99Q21 99 15 93L5 81Q1 74 3 65L11 27Q13 18 22 13Z",
-      fill: "#b98a2e", dark: "#80601b", tint: "#f4e7c6", height: 296, top: 112,
-      facets: ["M3 65L22 13 45 1 33 20 16 50Z", "M90 26L99 70 87 90 76 66 82 40Z", "M15 93L34 80 70 84 71 97 31 99Z"],
-      grip: "M26 25a11 8.500 -8 1 0 22 0a11 8.500 -8 1 0 -22 0ZM54 23a10 8 10 1 0 20 0a10 8 10 1 0 -20 0Z" }
+    /* Square dome with a smooth right edge */
+    { d: "M28 8Q33 3 42 2L76 4Q86 6 89 14L98 66Q100 76 92 81L67 96Q60 100 51 99L18 93Q9 91 7 82L2 32Q1 22 10 18Z",
+      fill: "#f0a48c", dark: "#cf6e56", tint: "#fbe3da", height: 284, top: 146,
+      smooth: "M68 3L76 4Q86 6 89 14L98 66Q100 76 92 81L70 94C84 70 86 34 68 3Z",
+      hump: "M10 30C30 12 62 8 76 22C82 34 70 42 54 38C40 35 22 38 10 30Z",
+      gloss: "M14 27C28 14 50 10 66 14M18 33C24 30 30 29 36 30",
+      screws: [[11, 26], [10, 79], [52, 94], [91, 71], [40, 7]] },
+    /* Wide scoop with a smooth lower band and a notch */
+    { d: "M17 13Q23 5 35 5L84 11Q96 14 98 27L96 79Q95 91 84 93L63 96Q54 97 51 90T40 89L13 83Q4 80 3 70L2 46Q2 37 7 30Z",
+      fill: "#8faebd", dark: "#577d91", tint: "#e1ecf1", height: 248, top: 130,
+      smooth: "M2 58C30 66 66 80 97 66L96 79Q95 91 84 93L63 96Q54 97 51 90T40 89L13 83Q4 80 3 70Z",
+      hump: "M18 24C34 14 70 14 86 26C74 30 66 44 52 42S32 28 18 24Z",
+      gloss: "M22 20C40 11 62 11 76 18M12 40C13 34 15 30 19 27",
+      screws: [[9, 36], [22, 12], [89, 20], [90, 84], [10, 72]] },
+    /* Half moon with a flat left side */
+    { d: "M20 8Q28 0 44 3C80 8 98 26 98 52S86 94 62 98Q52 100 40 97L11 88Q3 85 3 76L10 22Q11 13 20 8Z",
+      fill: "#b98a2e", dark: "#83621c", tint: "#f4e7c6", height: 300, top: 150,
+      smooth: "M20 8Q28 0 44 3C32 30 28 66 40 97L11 88Q3 85 3 76L10 22Q11 13 20 8Z",
+      hump: "M34 14C60 8 88 28 90 46C78 44 70 36 58 34S36 24 34 14Z",
+      gloss: "M46 10C66 12 84 24 90 36M14 30C13 40 12 48 11 56",
+      screws: [[15, 18], [10, 78], [50, 93], [86, 81], [66, 10]] }
   ];
 
   function svgUrl(body) {
     var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">' + body + "</svg>";
     return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
   }
+  function screws(hold, opacity) {
+    return '<g opacity="' + opacity + '">' + hold.screws.map(function (s) {
+      return '<circle cx="' + s[0] + '" cy="' + s[1] + '" r="1.8" fill="#fbf3e2"/><circle cx="' + s[0] + '" cy="' + s[1] + '" r="0.8" fill="#3b2a1c"/>';
+    }).join("") + "</g>";
+  }
   /* Scattered grains, the same on every visit */
   function grain(seed, count, opacity) {
     var out = "";
     function next() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
     for (var n = 0; n < count; n++) {
-      out += '<circle cx="' + (next() * 100).toFixed(1) + '" cy="' + (next() * 100).toFixed(1) + '" r="' + (0.3 + next() * 0.7).toFixed(2) +
+      out += '<circle cx="' + (next() * 100).toFixed(1) + '" cy="' + (next() * 100).toFixed(1) + '" r="' + (0.2 + next() * 0.4).toFixed(2) +
         '" fill="' + (n % 2 ? "#fff" : "#3b2a1c") + '" opacity="' + opacity + '"/>';
     }
     return out;
   }
-  /* The rock surface: faces, grains, chalk marks and the grip */
-  function rock(hold, seed) {
-    var faces = hold.facets.map(function (f, n) {
-      return '<path d="' + f + '" fill="' + (n ? "#3b2a1c" : "#fff") + '" opacity="' + (n ? 0.13 : 0.24) + '"/>';
-    }).join("");
-    var chalk = '<g fill="#fff" opacity=".4"><ellipse cx="24" cy="38" rx="7" ry="2.5" transform="rotate(-25 24 38)"/><ellipse cx="76" cy="40" rx="5" ry="2" transform="rotate(30 76 40)"/>' +
-      '<circle cx="30" cy="43" r="1.6"/><circle cx="19" cy="45" r="1"/><circle cx="72" cy="46" r="1.3"/></g>';
-    var grip = '<path d="' + hold.grip + '" fill="' + hold.dark + '"/><path d="' + hold.grip + '" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.2" transform="translate(0 1.800)"/>';
-    return svgUrl(faces + grain(seed, 150, 0.33) + chalk + grip);
+  /* The surface of a hold: grainy grip, raised middle, then the glossy side on top */
+  function surface(hold, seed) {
+    return svgUrl(grain(seed, 220, 0.28) +
+      '<path d="' + hold.hump + '" fill="' + hold.dark + '" opacity=".75"/>' +
+      '<path d="' + hold.smooth + '" fill="#fff" opacity=".34"/>' +
+      '<path d="' + hold.gloss + '" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".75"/>' +
+      screws(hold, 1));
   }
 
   S.funFacts.forEach(function (fact, i) {
@@ -114,11 +124,10 @@
     ["fill", "dark", "tint"].forEach(function (c) { card.style.setProperty("--" + c, hold[c]); });
     var under = el("span", "under", fact);
     var cover = el("span", "cover");
-    card.style.setProperty("--texture", rock(hold, 11 + i * 97));
-    card.style.setProperty("--grain", svgUrl(grain(5 + i * 31, 110, 0.16)));
+    card.style.setProperty("--texture", surface(hold, 11 + i * 97));
+    card.style.setProperty("--grain", svgUrl(grain(5 + i * 31, 110, 0.16) + screws(hold, 0.7)));
     card.style.height = hold.height + "px";
     cover.style.paddingTop = hold.top + "px";
-    cover.appendChild(el("span", "bolt"));
     cover.appendChild(el("span", "", S.revealPrompt));
     var flap = el("span", "flap");
     flap.setAttribute("aria-hidden", "true");
