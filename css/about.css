@@ -1,0 +1,25 @@
+/* About Me */
+.about-links {
+  gap: 14px;
+  margin-top: 20px;
+}
+.about-links .round {
+  border: 2px solid #e6dcc6;
+}
+.location-list dt {
+  font-weight: 700;
+}
+.location-list dd {
+  margin: 0 0 6px;
+}
+.location-list span {
+  display: block;
+  text-wrap: balance;
+}
+.location-list li {
+  text-wrap: balance;
+}
+.location-list ul {
+  margin: 0;
+  padding-left: 20px;
+}

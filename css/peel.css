@@ -1,0 +1,17 @@
+/* The peeling corner shared by the project books and the climbing holds */
+/* --k is where the fold sits: its highest value is stuck down, 0 is peeled off */
+@property --k {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1.6;
+}
+.flap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: #fff6df;
+  translate: calc((var(--k) - 1) * 100%) calc((var(--k) - 1) * 100%);
+  -webkit-mask: var(--mirror) center / 100% 100% no-repeat;
+  mask: var(--mirror) center / 100% 100% no-repeat;
+  clip-path: polygon(0 0, calc((2 - var(--k)) * 100%) 0, 0 calc((2 - var(--k)) * 100%));
+}

@@ -1,0 +1,37 @@
+/* Resume */
+.next-step {
+  font-style: italic;
+  color: #17503a;
+  font-weight: 700;
+  text-wrap: balance;
+}
+.job .period {
+  display: block;
+  font-size: 14px;
+  color: #5a554c;
+}
+.job {
+  margin-bottom: 18px;
+}
+.job .plain {
+  margin-top: 6px;
+}
+@media (max-width: 500px) {
+  .job > div,
+  .job li {
+    text-wrap: balance;
+  }
+}
+.education {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.education li {
+  margin-bottom: 10px;
+}
+.education strong,
+.education span {
+  display: block;
+  text-wrap: balance;
+}
