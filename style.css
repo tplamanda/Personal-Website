@@ -152,3 +152,33 @@ input[type="text"], input[type="email"] { width: 100%; min-height: 44px; padding
 .fact { position: relative; -webkit-tap-highlight-color: transparent; }
 .fact:focus-visible { outline: none; }
 .fact:focus-visible::before { content: ''; position: absolute; inset: -3px; background: #7593a8; -webkit-mask: var(--shape) center / 100% 100% no-repeat; mask: var(--shape) center / 100% 100% no-repeat; }
+/* Fun facts: the holds are set on a panelled climbing wall */
+#fun-facts .facts { flex-direction: column; flex-wrap: nowrap; gap: 0; margin: 0 -28px; padding: 30px 14px 46px; border-top: 6px solid #5f6568; border-bottom: 14px solid #35527f;
+  background-color: #7a8184;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2234%22%20height%3D%2234%22%20viewBox%3D%220%200%2034%2034%22%3E%3Cpath%20d%3D%22M17%202Q21%202%2023%207L32%2026Q33%2031%2027%2032L8%2031Q2%2030%203%2025L12%206Q13%202%2017%202Z%22%20fill%3D%22%23f5c542%22/%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2221%22%20r%3D%222.6%22%20fill%3D%22%23fbf3e2%22/%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2221%22%20r%3D%221%22%20fill%3D%22%235a4632%22/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2242%22%20height%3D%2228%22%20viewBox%3D%220%200%2042%2028%22%3E%3Cpath%20d%3D%22M3%2017Q2%206%2014%204L30%202Q40%203%2040%2013T28%2025L11%2026Q3%2025%203%2017Z%22%20fill%3D%22%23d7463c%22/%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2214%22%20r%3D%222.6%22%20fill%3D%22%23fbf3e2%22/%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2214%22%20r%3D%221%22%20fill%3D%22%235a4632%22/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2230%22%20height%3D%2230%22%20viewBox%3D%220%200%2030%2030%22%3E%3Cpath%20d%3D%22M5%208L18%202Q27%203%2028%2013L23%2026Q13%2031%205%2024Q0%2016%205%208Z%22%20fill%3D%22%239db08c%22/%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2215%22%20r%3D%222.6%22%20fill%3D%22%23fbf3e2%22/%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2215%22%20r%3D%221%22%20fill%3D%22%235a4632%22/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2234%22%20height%3D%2234%22%20viewBox%3D%220%200%2034%2034%22%3E%3Cpath%20d%3D%22M17%202Q21%202%2023%207L32%2026Q33%2031%2027%2032L8%2031Q2%2030%203%2025L12%206Q13%202%2017%202Z%22%20fill%3D%22%23f5c542%22/%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2221%22%20r%3D%222.6%22%20fill%3D%22%23fbf3e2%22/%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2221%22%20r%3D%221%22%20fill%3D%22%235a4632%22/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2242%22%20height%3D%2228%22%20viewBox%3D%220%200%2042%2028%22%3E%3Cpath%20d%3D%22M3%2017Q2%206%2014%204L30%202Q40%203%2040%2013T28%2025L11%2026Q3%2025%203%2017Z%22%20fill%3D%22%23d7463c%22/%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2214%22%20r%3D%222.6%22%20fill%3D%22%23fbf3e2%22/%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2214%22%20r%3D%221%22%20fill%3D%22%235a4632%22/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2230%22%20height%3D%2230%22%20viewBox%3D%220%200%2030%2030%22%3E%3Cpath%20d%3D%22M5%208L18%202Q27%203%2028%2013L23%2026Q13%2031%205%2024Q0%2016%205%208Z%22%20fill%3D%22%239db08c%22/%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2215%22%20r%3D%222.6%22%20fill%3D%22%23fbf3e2%22/%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2215%22%20r%3D%221%22%20fill%3D%22%235a4632%22/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2246%22%20height%3D%2226%22%20viewBox%3D%220%200%2046%2026%22%3E%3Cpath%20d%3D%22M3%206L40%201l2%206L5%2012ZM6%2019l37-5%202%206-37%205Z%22%20fill%3D%22%23f5c542%22/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22120%22%20height%3D%2280%22%20viewBox%3D%220%200%20120%2080%22%3E%3Cg%20fill%3D%22%23fff%22%20opacity%3D%22.09%22%3E%3Cellipse%20cx%3D%2252%22%20cy%3D%2240%22%20rx%3D%2242%22%20ry%3D%2217%22%20transform%3D%22rotate%28-18%2052%2040%29%22/%3E%3Cellipse%20cx%3D%2282%22%20cy%3D%2230%22%20rx%3D%2226%22%20ry%3D%2212%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2262%22%20r%3D%225%22/%3E%3Ccircle%20cx%3D%22104%22%20cy%3D%2258%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%2296%22%20cy%3D%2268%22%20r%3D%222%22/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22120%22%20height%3D%2280%22%20viewBox%3D%220%200%20120%2080%22%3E%3Cg%20fill%3D%22%23fff%22%20opacity%3D%22.09%22%3E%3Cellipse%20cx%3D%2252%22%20cy%3D%2240%22%20rx%3D%2242%22%20ry%3D%2217%22%20transform%3D%22rotate%28-18%2052%2040%29%22/%3E%3Cellipse%20cx%3D%2282%22%20cy%3D%2230%22%20rx%3D%2226%22%20ry%3D%2212%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2262%22%20r%3D%225%22/%3E%3Ccircle%20cx%3D%22104%22%20cy%3D%2258%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%2296%22%20cy%3D%2268%22%20r%3D%222%22/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(circle, #3f4447 0 2px, transparent 2.6px),
+    radial-gradient(circle, #4a5053 0 2px, transparent 2.6px),
+    linear-gradient(118deg, #8b9194 0 17%, transparent 17.2%),
+    linear-gradient(64deg, #666c70 0 31%, transparent 31.2%),
+    linear-gradient(152deg, transparent 0 52%, #71777a 52.2% 76%, #838a8d 76.2%);
+  background-position: 94% 30%, 1% 57%, 7% 69%, 93% 97%, 90% 63%, 91% 3%, 6% 98%, 10% 4%, 95% 72%, 0 0, 23px 31px, 0 0, 0 0, 0 0;
+  background-size: auto, auto, auto, auto, auto, auto, auto, auto, auto, 46px 46px, 69px 61px, auto, auto, auto;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat, no-repeat, no-repeat, no-repeat; }
+#fun-facts .facts li { width: min(94%, 272px); }
+#fun-facts .facts li:nth-child(3n+1) { align-self: flex-start; }
+#fun-facts .facts li:nth-child(3n+2) { align-self: flex-end; margin-top: -4px; }
+#fun-facts .facts li:nth-child(3n) { align-self: center; margin: 4px 36px 0 0; }
+@media (min-width: 620px) {
+  #fun-facts .facts li:nth-child(3n+1) { margin-left: 14px; }
+  #fun-facts .facts li:nth-child(3n+2) { margin: -170px 14px 0 0; }
+  #fun-facts .facts li:nth-child(3n) { margin: -10px 60px 0 0; }
+}
+#fun-facts .fact:focus-visible::before { background: #fbf3e2; }
